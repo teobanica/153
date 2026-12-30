@@ -1,0 +1,23 @@
+ManuPC, 2026-12-28, independent direct orbit integer enumeration.
+Source SHA256 7c45a3b0821424c872e93242474840075a2d47a224359f57c688d9e4f2f855b2
+nvcc -O3 -std=c++17 -arch=sm_86 prime5_orbits.cu -o prime5_orbits.exe
+device=NVIDIA GeForce RTX 3050 6GB Laptop GPU runtime=12090 driver=13000 backend=cuda fallback=false tuples=1953125 blocks=15259 blocksize=128 kernel_ms=1.714
+65 6500
+73 50000
+75 100000
+77 550000
+79 200000
+81 375000
+83 200000
+85 156000
+87 200000
+89 50000
+97 62500
+105 3000
+145 125
+Process exit code 0; complete build+run runtime 13.99 s.
+Earlier Numba driver context failed before kernel execution; no output used.
+
+Round 4 replay on ManuPC. Source hash and build command as above.
+device=NVIDIA GeForce RTX 3050 6GB Laptop GPU runtime=12090 driver=13000 backend=cuda fallback=false tuples=1953125 blocks=15259 blocksize=128 kernel_ms=1.695
+All thirteen counts reproduced exactly. Exit code 0. Build and run took 13.48 seconds.

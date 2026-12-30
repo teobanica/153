@@ -1,0 +1,1549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[titles]{tocloft}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=linkred,
+    urlcolor=urlgreen,
+    pdftitle={Commuting families of Hadamard matrices 5: defect jumps},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem*{introdefinition}{Definition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\raggedbottom
+
+\title{Commuting families of Hadamard matrices\\5: defect jumps}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\begin{document}
+\postdisplaypenalty=10000
+\setlength{\extrarowheight}{1pt}
+
+\maketitle
+
+\begin{abstract}
+How can the defect jump along a smooth circle of commuting Hadamard matrices? For deformed Fourier products we reduce the first order equations to weighted shifts on finite sets. Counting the cycles on which the weights multiply to $1$ gives the defect. Comparing different paths around the same cycle gives the rational defect. At fixed Butson level the rational defect of a product of $2$ factors grows quadratically with the order. We also count the entries equal to $1$ after random rephasing. For $2$ factors of order $5$ at level $5$, the sharp moment thresholds for the rational defect, the ordinary defect and the full distribution are $13,15,16$, respectively. At prime level $p\ge5$ we give a linear reconstruction of the defect from translated moments of order $3p$ and prove optimality.
+\end{abstract}
+
+\begingroup
+\color{linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\addtolength{\abovedisplayskip}{-2pt}
+\addtolength{\belowdisplayskip}{-2pt}
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Let $w=e^{2\pi i/3}$ and consider the circle of complex Hadamard matrices
+$$(H_z)_{ja,kb}=w^{ak-jb}z^{\mathbf{1}_{j\ne0}\mathbf{1}_{k\ne0}},\qquad j,a,k,b\in\mathbb Z_3,\quad z\in\mathbb T.$$
+The matrices commute pairwise. Along this smooth circle the dimension of the space of infinitesimal Hadamard deformations jumps twice. We find
+$$d(H_1)=33,\qquad d(H_{-1})=25,\qquad d(H_z)=21\quad(z\ne\pm1).$$
+These dimensions include the $9+9-1=17$ directions coming from row and column phases. After dephasing we are left with $16,8,4$ directions respectively.
+
+We can see the parameter in a $3\times3$ table. Take
+$$Q_z=\begin{pmatrix}1&1&1\\1&z&z\\1&z&z\end{pmatrix}$$
+and multiply entry $(ja,kb)$ of $F_3\otimes F_3$ by $(Q_z)_{jb}$. Now take the old column $(-b,k)$ as the new column $(k,b)$. This gives exactly $H_z$. The column permutation preserves the ordinary defect. Yet by \cite{comm4} the only nearby Hadamard matrices commuting with $F_3\otimes F_3$ are its scalar multiples. The extra infinitesimal directions counted by the defect need not preserve commutation, or even integrate to ordinary Hadamard deformations.
+
+More generally, let $G,H$ be finite abelian groups. Choose symmetric Fourier matrices $F_G=(\alpha(j,k))$ and $F_H=(\beta(a,b))$. For instance on $\mathbb Z_m$ we can take $\alpha(j,k)=w^{jk}$ with $w=e^{2\pi i/m}$. We deform the tensor product by multiplying its entries by phases depending on the outer row and the inner column. This gives the right Di\c t\u a product \cite{dit}
+$$(F_G\otimes_Q F_H)_{ja,kb}=\alpha(j,k)\beta(a,b)Q_{jb},$$
+where $Q$ is any table of phases on $G\times H$. We keep all infinitesimal changes of the row and column phases in the defect $d$, as in \cite{first}.
+
+The entries of $Q$ do not depend on $a,k$. Taking Fourier transforms in these $2$ indices turns the first order equations into systems of the form
+$$x_2=c_1x_1,\qquad x_3=c_2x_2,\qquad \ldots,\qquad x_1=c_lx_l$$
+with $|c_j|=1$. We have one free parameter when $c_1\ldots c_l=1$, and only the zero solution otherwise. The following extension of the cyclic calculation in \cite{mcw} tells us exactly which products to test.
+
+\begin{samepage}
+\begin{theoremA}
+For each $r\in G,t\in H$ split $G\times H$ into cycles of the translation $(j,b)\to(j-r,b+t)$. Keep a cycle $C$ precisely when
+$$\prod_{(j,b)\in C}\frac{Q_{jb}Q_{j-r,b+t}}{Q_{j-r,b}Q_{j,b+t}}=1.$$
+The defect $d(F_G\otimes_Q F_H)$ is the number of cycles retained, counted separately for each translation.
+\end{theoremA}
+\end{samepage}
+
+For the circle above, $21$ cycles always contribute. Of the remaining $12$, we have $4$ with product $z^2$ and $8$ with product $z^{-1}$. This accounts for both jumps.
+
+When $H=G$, permuting the columns as in \cite{comm1} gives commuting families in $2$ cases of particular interest. We can impose symmetry $Q_{jk}=Q_{kj}$, or invariance under a quarter-turn $Q_{jk}=Q_{-k,j}$. In either case we choose one phase freely for each set of entries identified in this way. We ask for the defect at a generic point, that is, on a dense open subset of the resulting torus.
+
+\begin{samepage}
+\begin{introdefinition}
+For finite abelian groups $G,H$ of orders $m,n$ we put
+$$B(G,H)=\sum_{\substack{r\in G,\ t\in H\\ \gcd(\operatorname{ord}(r),\operatorname{ord}(t))=1}}\frac{mn}{\operatorname{ord}(r)\operatorname{ord}(t)}$$
+and we write $B(G)=B(G,G)$.
+\end{introdefinition}
+\end{samepage}
+
+This sum counts the cycles for which the orders of the $2$ shift components are coprime. It gives the generic defect when the entries of $Q$ vary independently. How much does this number increase when we impose one of our symmetries?
+
+\begin{samepage}
+\begin{theoremB}
+Let $G=H$ have order $m$. The generic defect of the symmetric torus is $B(G)$. On the quarter-turn torus, for $m$ odd the generic defect is
+$$B(G)+4(|G[5]|-1),$$
+where $G[5]=\{x\in G:5x=0\}$.
+\end{theoremB}
+\end{samepage}
+
+For the group $\mathbb Z_5$ this gives $65$ and $81$ respectively. In even order there are additional contributions, depending both on the orders of the group elements and on which elements are doubles. More generally, suppose that we identify entries of the table under a finite group of integral $2\times2$ matrices. Only $5$ primes can cause an increase in the generic defect, namely $2,3,5,7,13$. We will see how to read the relevant powers of these primes directly from the matrices.
+
+A real array $A$ describes an infinitesimal change of phases by multiplying each entry by $e^{isA_{xy}}$ and differentiating at $s=0$. Can we choose a basis of such solutions with all $A_{xy}$ rational when the matrix consists of roots of unity \cite{first}? Write $d_{\mathbb Q}$ for the dimension over $\mathbb Q$ of the rational solutions. Blackthorn \cite{bblevel} has an example of order $6$ at level $8$ with $(d,d_{\mathbb Q})=(15,12)$. A McNulty-Weigert matrix of order $10$ also gives strict inequality \cite{mcw}. For Fourier products the difference can be very large.
+
+\begin{samepage}
+\begin{theoremC}
+For every prime $p\ge5$ the table $Q_{ib}=w^{i^2b^2}$ with $w=e^{2\pi i/p}$ gives
+$$d(F_p\otimes_Q F_p)=p^3+p^2-p,\qquad d_{\mathbb Q}(F_p\otimes_Q F_p)=3p^2-2p.$$
+By fixed changes of columns this product belongs to each of the $2$ commuting constructions.
+\end{theoremC}
+\end{samepage}
+
+At $p=5$ this is one of the $4$ classes attaining the largest gap in Blackthorn's enumeration \cite{bb25}. We obtain the sharp gap $p(p-1)^2$ for the corresponding block construction at all primes $p\ge5$. There is another way of looking at this example. The quotient $d_{\mathbb Q}/d$ tends to zero as $p$ grows. Blackthorn \cite{bblevel} obtains the same limiting behavior in order $p^2$ by taking a single transposition among the inner permutations. In both constructions the gap is asymptotic to $p^3$. Can we obtain the same effect by increasing the order while keeping the roots of unity fixed?
+
+Blackthorn \cite{bblevel} proved that this is possible for general Butson matrices at every fixed level outside $1,2,3,4,6$. For our products a coloring argument gives the following result.
+
+\begin{samepage}
+\begin{theoremD}
+Let $k\ge2$. Every deformed product $D=F_G\otimes_Q F_H$ of order $N$ with entries among the $k$th roots satisfies
+$$d_{\mathbb Q}(D)\ge c_k N^2,$$
+where $c_k>0$ depends only on $k$.
+\end{theoremD}
+\end{samepage}
+
+A different question from \cite{first} concerns the law of the number of ones after multiplying the rows and columns independently by random roots of unity. At order $72$ the defect can exceed the largest possible number of ones. At order $81$ it can be smaller than the minimum. The latter phenomenon occurs at every odd prime level. This leaves the question of what information the whole law contains.
+
+Write $L$ for this random count, with all phases uniform among the roots at the prescribed level. Its $k$th binomial moment $E\left[\binom{L}{k}\right]$ counts, on average, how many sets of $k$ entries are simultaneously equal to $1$. Thus we can ask how many entries we must look at together to recover the defect.
+
+\begin{samepage}
+\begin{theoremE}
+For products of Fourier matrices of elementary abelian $2$-groups at fixed order and level, the $4$th binomial moment determines the defect. For the corresponding products of elementary abelian $3$-groups at level $3$, the $9$th moment determines both defects. For $G=H=\mathbb Z_5$ at level $5$, the initial moments through orders $13,15,16$ determine respectively the rational defect, the ordinary defect and the entire distribution. All $3$ thresholds are sharp.
+\end{theoremE}
+\end{samepage}
+
+In the last case there are $816$ laws. They give a classification up to the usual row and column operations, transposition and Galois conjugation. In arbitrary dimensions over $\mathbb F_p$ with $p\ge5$ we obtain sharp results for several classes of tables. For a general table, knowledge of one moment of order $3p$ at all its additive translates suffices for linear recovery. Whether one can recover the defect from the law at the original table alone remains open in general. At several small orders even the probability of finding no ones suffices for both defects.
+
+The paper is organized as follows. Sections 1-2 give the cycle formula and the generic defect. Sections 3-4 deal with symmetries and jumps on a circle. Sections 5-6 study rational velocities and prime levels. Sections 7-8 concern the endpoints of the distribution and the first $9$ moments. Sections 9-10 deal with the classification in order $25$ and with tables coming from quadratic forms. Section 11 gives the reconstruction by translation and some finite tests of the original question. Section 12 describes the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Phase velocities and the cycle formula}
+
+A complex Hadamard matrix of order $N$ has entries on the unit circle and satisfies $DD^*=NI$. To deform its entries while keeping their moduli fixed, write $D_s=D\circ e^{isA}$ with $A$ real, using entrywise multiplication and exponentiation. The first derivative is $iD\circ A$. Differentiate the scalar product of rows $x,z$ at zero and divide by $i$. We obtain the equations below.
+
+\begin{samepage}
+\begin{definition}
+For a complex Hadamard matrix $D$ put
+$$\mathcal A(D)=\left\{A\in M_N(\mathbb R):\sum_y D_{xy}\overline{D_{zy}}(A_{xy}-A_{zy})=0\text{ for all }x,z\right\}.$$
+The real and rational defects in our convention are
+$$d(D)=\dim_{\mathbb R}\mathcal A(D),\qquad d_{\mathbb Q}(D)=\dim_{\mathbb Q}(\mathcal A(D)\cap M_N(\mathbb Q)).$$
+Both numbers include the $2N-1$ directions coming from changes of row and column phases.
+\end{definition}
+\end{samepage}
+
+These changes have the form $A_{xy}=a_x+b_y$. Each solution has a unique representative modulo this space with zero first row and column, obtained by subtracting the first row and column and adding the corner. Thus to compare with the defect after removing the trivial phases one subtracts $2N-1$. We write $d',d'_{\mathbb Q}$ for these dephased dimensions. See \cite{defect,first,tzdef} for the linearization and the conventions on dimensions. Neither definition requires that the velocity come from a curve of solutions. For an ordinary Kronecker product Tadej \cite{tensor} gives a direct sum decomposition of the space of velocities.
+
+\begin{samepage}
+\begin{lemma}
+Both defects are unchanged by row and column permutations and by multiplying rows and columns by arbitrary phases.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+The permutations just relabel the variables. The column phases cancel in the displayed equation and the row phases multiply each equation by a nonzero constant. The same real array, rational if it was rational, remains a solution.
+\end{proof}
+
+The equations $D_sD_t=D_tD_s$ can change under a permutation of the columns alone. This allows us to compute the defect before the change of columns and to exhibit the commuting family afterwards.
+
+\subsection*{Translation cycles}
+
+Let $G,H$ be finite abelian groups of orders $m,n$ and put $N=mn$. We use symmetric Fourier matrices $F_G=(\alpha(i,j))$ and $F_H=(\beta(a,b))$. Here is precisely what this means. Index the rows of $F_G$ by the elements of $G$ so that row $0$ consists of ones and the product of rows $i,k$, entry by entry, is row $i+k$. Each row is a character of $G$, and each character occurs once. For example, on a product of cyclic groups one can tensor the usual cyclic Fourier matrices. We allow any such labeling for which $\alpha(i,j)=\alpha(j,i)$. We make the same choice for $H$.
+
+Let $Q$ be an $m\times n$ matrix of phases. The right Di\c t\u a deformation $D=F_G\otimes_Q F_H$ has entries
+$$D_{ia,jb}=\alpha(i,j)\beta(a,b)Q_{ib}.$$
+Summing a row scalar product first over $j$ forces the $2$ outer indices to agree. The phases then cancel and orthogonality follows from the sum over $b$.
+
+Fix the differences between the row indices. Each term in the scalar product then involves the ratio of $2$ entries in the same column of $Q$. Comparing this ratio in $2$ different columns gives the quotient of the products on the diagonals of a rectangle. These are the weights in the following formula.
+
+\begin{samepage}
+\begin{theorem}\label{cyclecount}
+For each $r\in G$, $t\in H$ consider the translation and the rectangle quotient
+$$T(i,b)=(i-r,b+t),\qquad  c(i,b)=\frac{Q_{ib}Q_{i-r,b+t}}{Q_{i-r,b}Q_{i,b+t}}.$$
+The defect of $D$ is the total, over $r,t$, of the number of cycles $C$ of $T$ for which $\prod_{(i,b)\in C}c(i,b)=1$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+We use the equations for both orders of each pair of rows. Interchanging the rows gives the conjugate equation up to sign. Thus the complex kernel is closed under conjugation, and taking real and imaginary parts shows that its complex dimension is the real dimension we seek.
+
+Keep $i,b$ fixed. The $n$ by $m$ array $(A_{ia,jb})_{a,j}$ is exactly the part of $A$ multiplying the same phase $Q_{ib}$. Take its Fourier coefficients
+$$X_{ib}^{rt}=\sum_{a,j}\alpha(r,j)\overline{\beta(t,a)} A_{ia,jb}.$$
+For rows $(i,a),(i-r,a-e)$ write $R_i(b)=Q_{ib}/Q_{i-r,b}$. Multiplying the linearized equation by $\overline{\beta(t,a)}$ and summing over $a$ gives
+$$\sum_b \beta(e,b)R_i(b)     \left(X_{ib}^{rt}-\overline{\beta(t,e)}X_{i-r,b}^{rt}\right)=0 .$$
+The factor $\overline{\beta(t,e)}$ shifts the frequency $b$ to $b-t$. Comparing the coefficients of $\beta(e,b)$ on the $2$ sides gives
+$$R_i(b)X_{ib}^{rt}=R_i(b+t)X_{i-r,b+t}^{rt}$$
+for each $b$. In other words, $X_{T(i,b)}^{rt}=c(i,b)X_{ib}^{rt}$. The change of variables is invertible. On each cycle one value determines all the others, and coming back to the starting point multiplies it by $\prod_{x\in C}c(x)$. This leaves one free value precisely for the cycles in the statement.
+\end{proof}
+
+For example, take $G=H=\mathbb Z_2$ and $Q=\left(\begin{smallmatrix}1&1\\1&z\end{smallmatrix}\right)$. The zero shift gives $4$ fixed points. Each shift along a coordinate axis gives $2$ cycles of length $2$, all with weight $1$. The last shift interchanges the opposite corners. Both weights on one diagonal are $z$, and both on the other are $\bar z$. Thus
+$$d(F_2\otimes_Q F_2)=8+2\mathbf{1}_{z^2=1}$$
+and after dephasing we find the familiar dimensions $1$ and $3$ in order $4$, see also Motta and Shipman \cite{mot}.
+
+For an undeformed Fourier matrix every weight equals one. In particular with one trivial factor we recover
+$$d(F_G)=\sum_{r\in G}\frac{|G|}{\operatorname{ord}(r)}.$$
+One can write a rational basis directly in this case. Indeed the transform in the column index makes each row coefficient of frequency $r$ constant on cosets of $\langle r\rangle$. For a fixed cyclic subgroup $K$, all the generators $r$ of $K$ impose the same row condition. The space in the column variable spanned by the characters indexed by these generators is rational, as follows by subtracting the spaces for proper subgroups successively from the space for all of $K$. The latter consists of functions constant on cosets of $K^\perp$, and the subtraction can be made by orthogonal projections with rational entries. Tensoring with the coset indicators on the rows proves $d_{\mathbb Q}(F_G)=d(F_G)$. In the deformed product it is the weights in the cycle equations which obstruct this argument.
+
+\section{Generic deformations}
+
+Which cycles contribute for every choice of $Q$? Multiplying the weights round a cycle gives a product of entries of $Q$ and their conjugates. Since each entry can vary independently, all exponents must cancel. We first examine the cycles where this happens for the simplest reason, namely that each individual weight is $1$.
+
+Writing $D=F_G\otimes_Q F_H$, the shifts with $r=0$ or $t=0$ always contribute
+$$B_0=n\,d(F_G)+m\,d(F_H)-mn,\qquad d(F_G)=\sum_{r\in G}\frac{m}{\operatorname{ord}(r)}.$$
+For coprime $\operatorname{ord}(r),\operatorname{ord}(t)$ every cycle is a Cartesian product of cosets, and the factors cancel. For noncoprime orders the $2$ translates of the cycle by $(-r,0)$ and $(0,t)$ are disjoint from the cycle itself. For instance the first intersection would require a step number equal to $1$ modulo $\operatorname{ord}(r)$ and $0$ modulo $\operatorname{ord}(t)$. In the product of the quotients, the original cells each have exponent $2$ and the translates have negative exponents. Thus this monomial is nonconstant. Normalizing the axes of $Q$ to one does not change it, since row and column factors cancel. We can now count the cycles whose products are identically one.
+
+\begin{samepage}
+\begin{definition}
+For finite abelian groups $G,H$ of orders $m,n$ we put
+$$B(G,H)=\sum_{\substack{r\in G,\ t\in H\\ \gcd(\operatorname{ord}(r),\operatorname{ord}(t))=1}}\frac{mn}{\operatorname{ord}(r)\operatorname{ord}(t)}$$
+and we write $B(G)=B(G,G)$.
+\end{definition}
+\end{samepage}
+
+Indeed, when the orders are coprime their product is the length of the cycle, so the summand counts the cycles with shift $(-r,t)$. We obtain $d(D)=B(G,H)$ for a generic table, dephased or not. Here generic means outside the finite union of proper loci on which one of the nonconstant monomials is $1$. In particular, if $\gcd(m,n)=1$ we have $d(D)=d(F_G)d(F_H)$ for every $Q$.
+
+What happens to the exponents when we impose a symmetry? Write $L=\langle(-r,t)\rangle$ in $G\times H$ and $e=(-r,0)$. A cycle is a coset $C=u+L$. Its monomial has exponent vector
+$$P_C=2[C]-[C+e]-[C-e],$$
+where brackets denote indicator functions of subsets of $G\times H$. Indeed the $2$ numerator cells sweep out $C$ twice, and the denominator cells sweep out the $2$ translates, since $(0,t)=-e$ modulo $L$. The order of $e$ in the quotient is $g=\gcd(\operatorname{ord}(r),\operatorname{ord}(t))$. This follows by solving for the step number with prescribed residues modulo the $2$ orders.
+
+Now color the cells of $Q$, giving all cells of a given color the same free phase. To test a cycle, put a $2$ on it and a $-1$ on each of its $2$ translates, adding the numbers where they overlap. A color with total $0$ disappears from the product. For instance, for a symmetric table the contributions at $(i,j)$ and $(j,i)$ must be added before testing for cancellation.
+
+\begin{samepage}
+\begin{proposition}
+On a torus of tables obtained by giving independent phases to the orbits of a permutation group on the cells, a cycle contributes generically exactly when the sum of $P_C$ on each orbit is zero.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The orbit sums are the exponents of the corresponding free phases. If all vanish, the monomial is identically one. Otherwise its kernel is a proper closed subgroup of the parameter torus with empty interior. There are finitely many cycles, so the common complement of these exceptional kernels is dense and open.
+\end{proof}
+
+In the $2$ cases considered below, normalizing the axes of the table to one leaves the generic count unchanged. Indeed $Q_{ij}\to Q_{ij}Q_{00}/(Q_{i0}Q_{0j})$ preserves symmetry and also preserves quarter-turn invariance whenever present. It is onto the normalized subtorus and leaves every rectangle quotient unchanged.
+
+\begin{samepage}
+\begin{corollary}
+For each phase table $Q$ we have
+$$B(G,H)\le d(F_G\otimes_Q F_H)\le d(F_{G\times H}).$$
+Both bounds are attained. The defect is constant on the unrestricted parameter torus if and only if $|G|,|H|$ are coprime.
+\end{corollary}
+\end{samepage}
+
+\begin{proof}
+The upper bound counts all cycles, attained at $Q=\mathbb I$, the all-ones table. The lower bound counts those with $g=1$, attained generically. If the orders have a common prime divisor, both groups have elements of that prime order, giving cycles counted at the upper end but absent generically.
+\end{proof}
+
+For the treatment of deformed Fourier matrices by formal parameters see \cite{formal}. A useful example is $G=\mathbb Z_2$, $H=\mathbb Z_3$. The orders are coprime, so Theorem~\ref{cyclecount} gives $d=3\cdot5=15$ for every $Q$. On the other hand, for a generic dephased $Q$ the product has just $13$ entries equal to one. Indeed for $i=0$ we have $2$ choices of $j$ and $5$ pairs $(a,b)$ with $a=0$ or $b=0$. For $i=1$ we need $j=b=0$, leaving $3$ choices of $a$.
+
+We can now treat symmetries by counting cycles. A cycle which would disappear for independent entries can survive after several entries have been identified. Call such a cycle extra. Its positive contributions on $C$ must compensate the negative ones on $C+e$ and $C-e$ within each color. We first ask how large a prime can occur if there is this extra cancellation.
+
+The following uniform restriction on the primes is useful when the permutations are automorphisms. We allow the symmetry group to mix the $2$ factors.
+
+\begin{samepage}
+\begin{theorem}\label{smallgroup}
+Let $A$ be a group of $s$ automorphisms of $X=G\times H$. If the generic defect on its orbit torus exceeds $B(G,H)$, then some prime dividing $|X|$ is at most $2^{s-1}$. More precisely, for a shift with $g>1$ suppose every prime divisor of $|L|$ is at least $s$. Write $A_L$ for the stabilizer of $L$. The cycle $u+L$ then contributes generically if and only if the $3$ classes
+$$u,\qquad u+e,\qquad u-e$$
+in $X/L$ are in one $A_L$-orbit. In this case $g$ divides a positive integer at most $2^{|A_L|-1}$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For an extra cycle, every point of $C+e$ lies in some $aC$ by the orbit test. The identity does not help. If $aL\ne L$, the intersection has size at most $|L|/s$ since a nonempty intersection is a coset of a proper subgroup of $L$. Thus at least one $a$ stabilizes $L$ and carries $C$ to $C+e$. The same holds for $C-e$ with some $b$. Conversely, the indicated orbit condition gives equal counts on each $A$-orbit for all $3$ cosets, as required.
+
+In $X/L$ put $K=\langle a,b\rangle$ and $v_h=hu$ for $h\in K$. We have
+$$2v_h=v_{ha}+v_{hb}.$$
+These equations also hold for $v_h-v_1$. Delete the row and column at the identity in their integer coefficient matrix, obtaining a matrix $D$. Its determinant counts choices of one outgoing step $h\to ha$ or $h\to hb$ at each other vertex such that all paths reach $1$. Indeed, expand the determinant by multilinearity in the rows, choosing a difference of $2$ coordinate rows in each. A directed cycle makes the selected rows dependent, and otherwise ordering by distance to $1$ gives determinant one. At least one choice works by taking shortest paths, since the finite group is generated as a semigroup by $a,b$. Thus $1\le\det D\le2^{|K|-1}$. The adjugate identity shows that $\det D$ kills $v_a-v_1=e$, proving divisibility. Finally if $|L|$ has a prime factor less than $s$, that prime is already at most $2^{s-1}$.
+\end{proof}
+
+For a prescribed finite group $A$ the determinant in the proof depends only on an ordered pair of elements of $A$. One can therefore replace the size bound by the actual prime divisors of this finite list of integers, together with the primes below $s$. Outside that set, every action by automorphisms preserves the generic defect.
+
+We can also test one prime at a time, without any restriction on its size. Let $G_p$ be the subgroup of elements of $G$ killed by some power of $p$, and define $H_p$ in the same way. Every automorphism of $G\times H$ preserves $G_p\times H_p$, even when it mixes the factors. Projection onto this pair may shorten a cycle, but each point of the shorter cycle occurs with the same multiplicity.
+
+\begin{samepage}
+\begin{theorem}\label{primary}
+Let $A$ act by automorphisms of $G\times H$. The generic defect is $B(G,H)$ if and only if the induced action on each $G_p\times H_p$ has generic defect $B(G_p,H_p)$. On each such pair it suffices to test shifts for which the smaller of the $2$ component orders is $p$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+We use $2$ elementary facts. If $\pi$ is an equivariant homomorphism acting separately on the $2$ factors, the pushforward of the exponent vector of $C$ is
+$$\pi_*P_C=|L\cap\ker\pi|\,P_{\pi C}.$$
+Indeed every fiber over the image of each coset has the stated size. The inverse image of an orbit is a union of orbits, so the orbit test passes to the image. Conversely an extra cycle in an invariant product subgroup is extra in the ambient group, since its exponent vector is supported in that subgroup and the orbits there are unchanged.
+
+If $p$ divides $g$, primary projection preserves the obstruction since both projected orders are divisible by $p$. The converse follows by inclusion of the primary pair. In a primary pair multiply both coordinates by $p^{b-1}$ when the smaller order is $p^b$. Both shifts remain nonzero and the smaller order is now $p$. The orbit sums still vanish.
+\end{proof}
+
+When $G=H$ we can often make a further reduction. For example, transposition and the quarter-turn are both given by $2\times2$ matrices with integer entries acting on $G^2$. Write $\exp G$ for the least positive integer $n$ such that $nx=0$ for every $x\in G$.
+
+\begin{samepage}
+\begin{theorem}\label{cyclictest}
+Suppose $A$ acts on $G^2$ by $2\times2$ matrices of integer scalar multiplications. For each nontrivial $G_p$ put $p^a=\exp G_p$ and $D=\mathbb Z_{p^a}$. The generic defect on $G^2$ is $B(G)$ if and only if for every such $p$ the same matrices acting on $D^2$ modulo $p^a$ give generic defect $B(D)$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+By Theorem~\ref{primary} it suffices to compare the extra cycles on $G_p^2$ and $D^2$. Among homomorphisms $G_p\to D$ the ones killing a specified nonzero component of the shift form a proper subgroup, as seen by projection to a cyclic summand and inclusion in $D$. $2$ proper subgroups cannot cover a group. Thus one homomorphism keeps both components nonzero. Applied in the $2$ coordinates it intertwines all the matrices and projects the obstruction onto $D^2$. Conversely $G_p$ has a cyclic summand of order $p^a$, whose $2$ copies give an invariant subgroup. Thus an extra cycle exists on one side precisely when it exists on the other.
+\end{proof}
+
+One can avoid constructing the orbits even at small primes. For $a\in A$, $i,j\in\{-1,0,1\}$ put $c_0=2$, $c_{\pm1}=-1$. For a fixed shift let
+$$Z(u)=\sum_{a,i,j}c_i c_j |L\cap aL|\,\mathbf{1}_{(1-a)u\in jae-ie+L+aL}.$$
+The test for $u+L$ is exactly $Z(u)=0$. Indeed the expression is $\sum_a\langle P_C,aP_C\rangle$ by intersecting the translated cosets. It is $|A|$ times the squared norm of the projection of $P_C$ onto the invariant functions. Thus the criterion uses only subgroup membership. Its zero set can even be counted by integer linear systems. In a formal variable $z$ expand
+$$\prod_{a,i,j}\left(1+(z^{c_ic_j|L\cap aL|}-1)\mathbf{1}_{(1-a)u\in jae-ie+L+aL}\right).$$
+Sum over $u$ and take the constant coefficient, then divide by $|L|$. The result counts the contributing cosets, since the product equals $z^{Z(u)}$. Each term of the expansion asks only for the size of a simultaneous fiber of homomorphisms into the quotients by $L+aL$. It is zero or the kernel size, computable by Smith reduction. The number of terms before collection is at most $2^{9|A|}$ independently of the group orders.
+
+For a finite group of integral matrices we can now decide which groups $G$ give extra cycles. For instance the quarter-turn will give the list $4,5$. This means that it increases the generic defect exactly when $G$ contains an element of order $4$ or $5$. The following restriction to $5$ primes is uniform in the group of matrices.
+
+\begin{samepage}
+\begin{theorem}\label{forbidden}
+Let $A$ be a finite subgroup of $\operatorname{GL}_2(\mathbb Z)$ acting on $G^2$ by integer scalar multiplications. There is a list of forbidden prime powers such that the generic defect is $B(G)$ precisely when none divides $\exp G$. We need at most one power of each of the primes
+$$2,\quad 3,\quad 5,\quad 7,\quad 13$$
+and no other primes. All $5$ can occur as $A$ varies.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+By Theorem~\ref{cyclictest} we can work on $X=\mathbb Z_{p^a}^2$. An extra cycle persists on passing from $p^a$ to $p^{a+1}$, by the inclusion $x\to px$ on both coordinates. Thus we want the first exponent giving an extra cycle, if any.
+
+The point is that for $2$ cyclic factors we can remove the size restriction in the orbit criterion of Theorem~\ref{smallgroup}. By Theorem~\ref{primary} take the smaller component order to be $p$. Write $|L|=p^b$ and $Y=X[p^b]$. In $Y=\mathbb Z_{p^b}^2$ the generator of $L$ has a unit coordinate. Thus $Y/L$ is cyclic and $e+L$ generates its subgroup of order $p$.
+
+Suppose the orbit sums vanish, so $\sum_{h\in A}hP_C=0$. We claim that already
+$$\sum_{h\in A_L}hP_C=0$$
+for the stabilizer $A_L$ of $L$. This sum is constant on cosets of $L$, so it suffices to test its Fourier coefficients at characters $\chi$ trivial on $L$. If $\chi(e)=1$, each term from $A_L$ has coefficient zero since $he+L$ belongs to the subgroup generated by $e+L$. If $\chi(e)\ne1$, the kernel of $\chi$ on $Y$ is exactly $L$, since any nonzero subgroup of $Y/L$ contains $e+L$. For $hL\ne L$ the character sum over $hL$ therefore vanishes. We can then use the sum over all of $A$, which is zero. This proves the claim.
+
+On $X/L$ our condition now says exactly that $u,u+e,u-e$ are in one $A_L$-orbit. Indeed no orbit missing $u$ can contain either of the other points. In particular consider the subgroup of $A_L$ preserving the set
+$$\{u+xe+L:x\in\mathbb F_p\}.$$
+It acts on the parameter $x$ by affine maps, since $A_L$ acts on the subgroup generated by $e+L$ by multiplication by nonzero scalars. The orbit of $0$ contains $1,-1$, since any element carrying $u$ to either translate preserves this set.
+
+Average a real scalar product over $A$. In orthonormal coordinates every element is a rotation or a reflection. The rotation subgroup is cyclic of order $n=1,2,3,4$ or $6$, since twice the cosine of a generating angle is an integer. In particular $|A|$ divides $8$ or $12$.
+
+Let $p\ge5$. Averaging the orbit of $0$ in $\mathbb F_p$ gives a fixed point $c$, since the orbit size is prime to $p$. We have $c\ne0$. Taking the $2$ maps sending $0$ to $1,-1$ gives slopes $\lambda,\mu$ with
+$$1=c(1-\lambda),\qquad -1=c(1-\mu),\qquad \lambda+\mu=2.$$
+Thus we need $2$ distinct nonidentity elements in a cyclic group of slopes. Its order must be $3,4$ or $6$, since the order of a generating slope divides the order of any matrix giving that slope. Order $3$ is impossible since the $2$ nontrivial cube roots sum to $-1$. At order $4$ one slope must be $-1$ and the other $3$, so $3^2=-1$ in the field and $p=5$.
+
+At order $6$, if one slope is $-1$ the other is $3$, giving a prime divisor of $3^2+3+1$ or $3^2-3+1$. Otherwise the possibilities are $z,z^{-1},-z,-z^{-1}$ for a primitive cube root $z$. A sum of $2$ distinct members is $0,\pm1$ or $\pm(z-z^{-1})$. The last quantity has square $-3$, giving $p=7$ if the sum is $2$. This proves the restriction, and the examples below will realize every prime.
+\end{proof}
+
+We give the precise powers next. All the tests involve the original integral matrices, since a change of basis mixing the $2$ coordinates need not preserve the rectangle quotients. Write $v_p(0)=\infty$ and call a cyclic subgroup generated by a vector with a unit coordinate a line in $\mathbb Z_{p^b}^2$. A line is mixed if it is neither coordinate axis.
+
+\begin{samepage}
+\begin{theorem}\label{testbound}
+Let $A$ be a finite subgroup of $\operatorname{GL}_2(\mathbb Z)$ and let $R$ generate the subgroup of matrices in $A$ with determinant $1$. Write $n$ for the order of $R$. The list in Theorem~\ref{forbidden} is given by the following rules.
+\begin{enumerate}
+\item For $p\ge5$ take $p=5$ if $n=4$, and $p=7,13$ if $n=6$. In each case include
+$$p^{1+\min(v_p(R_{12}),v_p(R_{21}))}$$
+and omit every other prime power with $p\ge5$.
+\item Include $9$ if there is a rotation of order $3$ whose fixed line modulo $3$ is mixed. Otherwise omit $3$ entirely.
+\item Include $4$ if $-I\in A$. Otherwise take the smallest power given by the reflections, if any. For a reflection $\left(\begin{smallmatrix}a&d\\c&-a\end{smallmatrix}\right)$ take $4$ if $c,d$ are both even and nothing if both are odd. In the remaining case interchange axes if necessary to make $d$ odd. Take $4$ for $a=-1\ (4)$ and $8$ for $a=1\ (4)$.
+\end{enumerate}
+These rules give the first obstruction at each prime.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Use $X,Y,L$ as above, denoting the exponent in $X=\mathbb Z_{p^k}^2$ by $k$ to free the letter $a$. For $p\ge5$ the group of slopes has order $4$ or $6$. A lift of a generator must be a rotation of that order. Thus $R$ preserves $L$, and $n$ and $p$ are as in the first assertion.
+
+In the indicated cases $p=1\ (n)$. The characteristic polynomial of $R$ has $2$ distinct primitive $n$th roots in $\mathbb F_p$. They lift to distinct roots modulo every $p^b$ by the simple root test. The corresponding eigenvectors form a basis, since the difference of the roots is a unit. Explicitly, for roots $\lambda,\mu$ the complementary projections are $(R-\mu I)/(\lambda-\mu)$ and $(R-\lambda I)/(\mu-\lambda)$. A primitive generator of a stable cyclic line must be an eigenvector, and at least one of its coordinates in this basis is a unit. Thus there are just $2$ such lines. Both are axes exactly when $R$ is diagonal modulo $p^b$.
+
+The first $b$ with a mixed stable line is consequently the exponent displayed in the statement. Take $X=Y$ at that exponent and use the mixed line for $L$. Its generator has smaller component order $p$, since for $b>1$ it reduces to an axis modulo $p^{b-1}$. On $X/L$ the rotation acts on the order $p$ subgroup by a primitive $n$th root. Its powers include both $-1$ and $3$ there. Taking $u=-e/2$ modulo $L$ gives $-u=u+e$ and $3u=u-e$, proving sufficiency.
+
+At $p=3$ the affine orbit contains all $3$ points, so $A_L$ contains an element $S$ of order $3$. It is a rotation. Its polynomial $x^2+x+1$ has no root modulo $9$, so $b=1$. The fixed line modulo $3$ is unique since $\det(S-I)=3$ and it must be mixed. At modulus $3$ itself the linear action on $X/L$ cannot be transitive. Conversely, given a mixed fixed line, take for $L$ its image under multiplication by $3$ at modulus $9$. We can solve $(S-I)u=e$ since $e\in3X$ and multiplication by the adjugate gives $(S-I)\operatorname{adj}(S-I)=3I$. On $Y/L$ the map $S$ acts trivially, so $S^2u=u-e$ modulo $L$. This proves the second assertion.
+
+At $p=2$ the modulus $2$ is impossible, since every automorphism of the quotient of order $2$ is trivial. If $-I$ occurs, use $L=\langle(2,2)\rangle$ and $u=(1,0)$ modulo $4$. Otherwise any element of $A_L$ carrying $u$ to $u+e$ modulo $L$ is a reflection. Indeed it interchanges these $2$ classes and a rotation of even order would give $-I$. Write the reflection as $h=\left(\begin{smallmatrix}a&d\\c&-a\end{smallmatrix}\right)$, so $a^2+cd=1$.
+
+For $b=1$ the line in $Y$ is the diagonal modulo $2$. For $b\ge2$ its generator in $Y$ can be written as $(1,2^{b-1})$ after possibly interchanging axes and multiplying by a common unit. Applying $h$ shows that stability then requires $c=0\ (2^b)$ in these coordinates.
+
+If both off-diagonal entries are odd, only $b=1$ remains. Then $h$ is the swap modulo $2$. The vector $hu-u$ belongs to $Y$ and is fixed by $h$, since $h(hu-u)=-(hu-u)$. It belongs to the diagonal $L$, a contradiction.
+
+If both are even, $P=(I-h)/2$ is an integral projection of rank $1$ and trace $1$. Work modulo $4$. If the image of $P$ modulo $2$ is not diagonal, choose $Pu$ off the diagonal modulo $2$ and take $L=\langle(2,2)\rangle$. Then $hu-u=-2Pu$ gives the required class. If the image is diagonal, exactly one column of $P$ is odd in both entries modulo $2$, by the trace. Make it the second by interchanging axes. Now $L=\langle(1,2)\rangle$ is stable and $u=(0,1)$ gives $hu-u=(2,2)$ modulo $4$, again in $e+L$.
+
+Finally let $d$ be odd and $c$ even. Then $c=0\ (8)$ since $a$ is odd. The diagonal modulo $2$ is not stable. At modulus $4$ the only possibility is $L=\langle(1,2)\rangle$, and the quotient coordinate $y-2x$ takes the value $(1-a)y$ modulo $4$ on $(h-I)(x,y)$. This gives the required value $2$ exactly when $a=-1\ (4)$ and $y$ is odd. For $a=1\ (4)$ use $L=\langle(1,4)\rangle$ and $u=(0,2)$ modulo $8$. The quotient coordinate $y-4x$ on $hu-u$ is $4$ modulo $8$, as required.
+\end{proof}
+
+Here are the first examples. The last column gives the orders of elements to exclude from $G$.
+$$\begin{array}{|l|c|c|}\hline
+\text{Generators acting on }(x,y)& |A|&\text{Forbidden powers}\\ \hline
+(y,x)&2&\emptyset\\
+(-x,-y)&2&4\\
+(x+y,-y)&2&8\\
+(-y,x)&4&4,5\\
+(-y,x),\ (y,x)&8&4,5\\
+(y,-x-y)&3&9\\
+(-y,x+y)&6&4,7,9,13\\ \hline
+\end{array}$$
+The program \texttt{powers.py} checks these predictions at the moduli $2,4,8,3,9,5,25,7,11,13$ by summing the original exponents on orbits, independently of the stabilizer argument.
+
+There is no uniform bound on the exponent of $5$ in the list. Given $h\ge1$, choose $a$ with $5^{2h}\mid a^2+1$ by lifting a square root of $-1$ modulo $5$. The matrix
+$$R=\begin{pmatrix}a&5^h\\-\frac{a^2+1}{5^h}&-a\end{pmatrix}$$
+satisfies $R^2=-I$ and gives the list $4,5^{h+1}$. For instance $h=1$ and $a=7$ give $4,25$, also checked by \texttt{powers.py}. Thus the first exponent at which the defect increases can depend on the choice of coordinates.
+
+For rotations of order $6$ we can prescribe the powers of $7$ and $13$ independently. Indeed put $m=7^u13^v$ with $u,v\ge0$. Since $7$ and $13$ are both $1$ modulo $6$, the polynomial $x^2-x+1$ has simple roots in both fields. Choose $a$ with $m^2\mid a^2-a+1$ by lifting and using the Chinese remainder theorem. Then
+$$R=\begin{pmatrix}a&m\\-\frac{a^2-a+1}{m}&1-a\end{pmatrix}$$
+has determinant $1$ and trace $1$, so $R^3=-I$ and $R$ has order $6$. The off-diagonal entries give $7^{u+1},13^{v+1}$. We can still choose $a$ freely modulo $3$. The fixed line of $R^2$ there is given by $(a+1)x+my=0$, since $R-I$ is invertible. It is mixed exactly when $a\ne-1\ (3)$. Thus the list for the cyclic group generated by $R$ consists of $4,7^{u+1},13^{v+1}$, with or without $9$ as we please.
+
+\subsection*{Products of actions and higher ranks}
+
+There is a $2$-factor test requiring no linearity. Suppose a group $A$ acts by permutations on each $G_j\times H_j$ in a finite list. Use the simultaneous action on their product, regrouped into $\prod_j G_j$ and $\prod_j H_j$. Permutations inside each pair may mix the $2$ coordinates arbitrarily.
+
+\begin{samepage}
+\begin{theorem}\label{twofactor}
+If every action has a fixed point, the generic defect is minimal precisely when it is minimal on each single pair and each product of $2$ pairs with the simultaneous action. Without any fixed point assumption, minimality for a repeated action on $G^n\times H^n$ is equivalent for all $n\ge2$ to minimality at $n=2$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+In an extra cycle choose a prime dividing both component orders. It divides the order of a component of the first shift in some position and of a component of the second shift in some possibly different position. Keep just these positions. Projection intertwines the actions and pushes the exponent vector to a nonzero multiple of the projected exponent vector, as in Theorem~\ref{primary}. Its orbit sums vanish. Conversely, inserting the chosen fixed points in all other positions gives an equivariant affine inclusion. It takes a coset and its $2$ translates to the required cosets for the shift padded by zeros. The orbit test therefore passes to the larger product. For repeated actions one can instead duplicate retained positions to fill all the other places. This diagonal inclusion sends the shift to the duplicated shift and commutes with taking its first component, proving the last assertion.
+\end{proof}
+
+For general permutations the test on one position need not suffice for a list. Take the same group of order $2$ acting by translation by $(1,0)$ on $\mathbb Z_2\times\{0\}$ and trivially on $\{0\}\times\mathbb Z_2$. Neither position has a mixed shift. On their product the translation interchanges the $2$ cosets of the diagonal, making the mixed cycles extra.
+
+We next allow fixed polynomial maps which need not be additive. The modulus is variable. For example $(x,y)\to (x,x^2-y)$ gives an involution at every modulus.
+
+Here a set of exponents is ultimately periodic if, beyond a certain point, membership depends only on the residue class modulo a fixed integer. Effectivity means we can compute the exceptional initial segment, the period and the allowed residues.
+
+\begin{samepage}
+\begin{theorem}\label{polynomialactions}
+Fix positive integers $r,t$ and a finite group $A$ acting on $\mathbb Z_n^{r+t}$ by a fixed list of integral polynomial maps for every $n$. Split after coordinate $r$. For each fixed prime $p$ the exponents $a\ge1$ at which the action modulo $p^a$ preserves the generic defect form an effectively ultimately periodic set. For any fixed finite set of primes the simultaneous decision for all moduli supported there is a finite union of products of effectively ultimately periodic sets of exponents.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For a shift $v$ let $e$ be its projection to the first factor and put $C=u+\langle v\rangle$. At each $x$ record the bit array
+$$b_{h,j}(x)=\mathbf{1}_{hx\in C+je},\qquad h\in A,\quad j=-1,0,1.$$
+For given $u,v$ keep the set of arrays obtained as $x$ varies and one extra bit recording $e\notin\langle v\rangle$. There are finitely many possible records independent of the modulus. An extra cycle occurs precisely when some record has last bit one and every array in it satisfies
+$$\sum_{h\in A}(2b_{h,0}-b_{h,1}-b_{h,-1})=0.$$
+Indeed the sum repeats the orbit sum by a positive stabilizer factor. The record over a product of coprime moduli is obtained by taking componentwise products of every combination of local arrays and taking the logical disjunction of the last bits. This follows from the Chinese remainder theorem, including for the common scalar in the cyclic subgroup. Choices of $u,v$ on all components are independent.
+
+Fix a record. Its occurrence modulo $p^a$ is a first-order condition on $z=p^a$ in $\mathbb Q_p$. Quantify integral vectors $u,v$, require that each listed array occurs at some integral $x$, and exclude all other arrays. Membership in a translated coset asks for a scalar $b$ in the ring $\mathbf Z_p$ of $p$-adic integers with
+$$hx-u-je-bv\in z\mathbf Z_p^{r+t}.$$
+The valuation ring itself is definable, since for odd $p$ one tests whether $1+px^2$ is a square, and at $2$ whether $1+2x^3$ is a cube. These tests follow from Hensel's lemma on integral inputs and valuation on nonintegral ones.
+
+By the quantifier elimination theorem of Macintyre \cite{mac} the condition becomes a Boolean combination of polynomial equalities and power tests. For rational coefficients one can find such a formula by enumerating candidates and deciding equivalence by decidability of the theory of $\mathbb Q_p$ \cite{ak}. For a nonzero polynomial with lowest term $cz^h$ we have
+$$f(p^a)=cp^{ah}(1+\varepsilon_a),\qquad v_p(\varepsilon_a)\to\infty.$$
+The error valuation has an effective lower bound from the remaining terms. Once it exceeds $2v_p(l)$ the last factor is an $l$th power by Hensel's lemma. Thus the power test depends eventually only on $a$ modulo $l$. Zero polynomials and equality tests cause no difficulty. Combining the finite lists of records proves both claims, treating a missing prime as exponent zero.
+\end{proof}
+
+For linear actions in higher dimensions, we can still bound the primes by looking at a pair of matrices. In contrast with the determinant of Theorem~\ref{smallgroup}, the matrix used below has the size of the original action.
+
+\begin{samepage}
+\begin{corollary}\label{allranks}
+Let $A$ be a finite subgroup of $\operatorname{GL}_d(\mathbb Z)$ of order $s$, with $d=r+t$, acting on $G^r\times G^t$. The generic defect is $B(G^r,G^t)$ exactly when none of an effectively computable list of prime powers divides $\exp G$. We need only primes
+$$p\le\min\left(2^{s-1},\max(s-1,4^d)\right)$$
+and at most one power per prime.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+The primary reduction still applies. A single homomorphism to a cyclic group of maximal primary order keeping one specified nonzero entry from each half of a mixed shift exists by the argument with $2$ proper subgroups in Theorem~\ref{cyclictest}. Apply it in all coordinates. Conversely the cyclic subgroup embeds in each copy of $G$. Failure persists under inclusion, so at each prime Theorem~\ref{polynomialactions} decides emptiness and finds the first bad exponent when one exists.
+
+The first prime bound follows from Theorem~\ref{smallgroup}. For the second, work on a $p$-group with $p\ge s$. For an extra cycle we have $a,b\in A_L$ with $au=u+e$ and $bu=u-e$ modulo $L$. Thus $Mu=0$ modulo $L$ for $M=2I-a-b$. In an invariant scalar product on $\mathbb R^d$ we have
+$$2\langle Mx,x\rangle=\|x-ax\|^2+\|x-bx\|^2.$$
+Consequently $M$ and its adjoint have the same kernel, the common fixed space of $a,b$. The restriction of $M$ to its orthogonal complement is invertible. Write the characteristic polynomial as $x^kq(x)$ with $q(0)\ne0$. Then $Mq(M)=0$, so $(a-I)q(M)=0$ as an identity of integral matrices. Applying it to $u$ gives $q(0)e=0$ modulo $L$ since $M$ preserves $L$. Hence $p$ divides $|q(0)|$. This integer is the absolute product of the nonzero eigenvalues of $M$, each of modulus at most $4$, giving the stated bound.
+\end{proof}
+
+\section{Symmetric tables and quarter-turns}
+
+Use the same finite abelian group $G$ of order $m$ on both sides, using the same symmetric Fourier matrix $F_G=(\beta(i,j))$ in both factors. In $F_G\otimes_Q F_G$ take the old column $(\varepsilon b,j)$ as the new column $(j,b)$. This gives
+$$(H_Q^\varepsilon)_{ia,jb}=\beta(a,j)\beta(i,b)^\varepsilon Q_{ij},\qquad \varepsilon=\pm1.$$
+In the orthonormal basis $\xi_{st}(i,a)=m^{-1/2}\mathbf{1}_{i=s}\beta(a,t)$ we have
+$$\frac{H_Q^\varepsilon}{m}\xi_{st}=Q_{-\varepsilon t,s}\xi_{-\varepsilon t,s}.$$
+Thus tables constant on the orbits of $(i,j)\to(j,-\varepsilon i)$ give pairwise commuting matrices. For $\varepsilon=-1$ these are symmetric tables. For $\varepsilon=1$ we obtain the rotation of the eigenarray construction \cite{eigen}. In the product of $2$ such matrices the $2$ tables are evaluated on a common orbit, as in \cite{comm1}.
+
+In the first case the basis vectors $\xi_{st},\xi_{ts}$ with $s\ne t$ are interchanged with the same multiplier. Taking their sum and difference diagonalizes this block for every table at once. The repeated entries of $Q$ therefore give commutation. Do they also increase the ordinary defect?
+
+\begin{samepage}
+\begin{theorem}
+The generic defect of the symmetric construction is $B(G)$ for every finite abelian group $G$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Let $S$ exchange the $2$ coordinates. For $g>1$, both translates $C+e,C-e$ miss $C$. If the orbit sums vanish, every negative site must belong to $SC$, so both translates coincide with $SC$ by cardinality. This forces $g=2$ and $SL=L$. Projecting to both coordinates gives $\langle r\rangle=\langle t\rangle$, of common order $g=2$, so $r=t$. The coordinate cosets of $C$ coincide since $SC=C+e$ and translation by $e$ does not change the coordinate cosets. Inside their product $C$ is either the diagonal or the other pair of cells. Both are preserved by transposition, contradicting $SC=C+e$.
+\end{proof}
+
+One can also recognize the entire commuting torus from a single member. This gives another way of distinguishing variation of the ordinary defect from enlargement of the commuting family.
+
+\begin{samepage}
+\begin{theorem}
+Suppose $Q=Q^t$ and the $m^2$ phases $Q_{ii}$ and $\pm Q_{ij}$ for $i<j$ are pairwise distinct. Every complex Hadamard matrix commuting with $H_Q^-$ is $H_R^-$ for a symmetric phase table $R$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+In the displayed basis $H_Q^-/m$ has scalar blocks $Q_{ii}$ and $2$-dimensional blocks $Q_{ij}\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. By simple spectrum a commuting normalized Hadamard matrix has the same block decomposition. Each $2$-dimensional block is of the form
+$$\begin{pmatrix}a_{ij}&b_{ij}\\ b_{ij}&a_{ij}\end{pmatrix}.$$
+In the original basis its entry between $(i,a)$ and $(j,b)$ for $i\ne j$ is exactly $b_{ij}\beta(a,j)\overline{\beta(b,i)}/m$. Flatness forces $|b_{ij}|=1$. Unitarity gives $a_{ij}=0$, and the scalar blocks are arbitrary phases. These are precisely the asserted matrices.
+\end{proof}
+
+Consequently the symmetric torus is maximal even among arbitrary commuting sets. Any smooth commuting family containing one such simple-spectrum point has dimension at most $m(m+1)/2$. The full smooth dimension question away from these points remains separate.
+
+\subsection*{The quarter-turn in odd order}
+
+We now take $R(x,y)=(-y,x)$ and restrict to the tables $Q_{ij}=Q_{-j,i}$. First assume $|G|$ odd. For a translation by $(-r,t)$ put $L=\langle(-r,t)\rangle$ and $e=(-r,0)$. Each cycle $C=u+L$ has exponent vector $P_C=2[C]-[C+e]-[C-e]$, where brackets denote indicators. Write $g$ for the order of $e$ modulo $L$ and let $R$ act also on indicators. The condition on orbit sums becomes
+$$P_C+RP_C+R^2P_C+R^3P_C=0.$$
+We need to analyze only $g>1$, since $g=1$ already contributes $B(G)$.
+
+\begin{samepage}
+\begin{lemma}
+If $g>1$ and the orbit sums vanish for a group of odd order, then $RL=L$ and $g=5$.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+Both translates $C+e,C-e$ miss $C$ and must be covered by $-C,RC,-RC$. If $RL\ne L$, each of the last $2$ sets meets a coset of $L$ in at most $1/3$ of its points, since the nonempty intersection has size $|L\cap RL|$. Hence both translates must be $-C$. This would give $g=2$, impossible in odd order.
+
+In the quotient $A=G^2/L$ we therefore have a rotation and both $u+e,u-e$ must belong to $\{-u,Ru,-Ru\}$, using the same letters for the residue classes. The $2$ translates are distinct. If they were $Ru,-Ru$, their sum would give $2u=0$, hence $u=0$, again impossible. Thus one is $-u$ and the other is $3u=\pm Ru$. Applying $R$ again gives $9u=-u$. Since $e=\pm2u$ and $e\ne0$, its order is $5$.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}
+For $|G|$ odd the generic defect of the quarter-turn family is $B(G)+4(|G[5]|-1)$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+From $RL=L$ the $2$ projections give the same cyclic subgroup $K=\langle r\rangle=\langle t\rangle$ of order $g=5$. The relation $u=\pm e/2$ in $A$ places the contributing coset in $K^2$. Regarding $K$ as a $1$-dimensional vector space over the field of $5$ elements, the rotation has exactly $2$ invariant lines in $K^2$, with slopes $2,-2$. For either line $L$ and each of its $4$ generating shifts, $e$ is nonzero modulo $L$. The $4$ nonzero cosets in $K^2/L$ form one orbit. The $2$ choices $u=\pm e/2$ put $u,u+e,u-e$ in this orbit and hence give vanishing orbit sums. This proves sufficiency as well as necessity.
+
+There are $(|G[5]|-1)/4$ such subgroups $K$, each contributing $2\cdot4\cdot2=16$ cycles.
+\end{proof}
+
+For $G=\mathbb Z_5$ the base count is $25+8\cdot5=65$ and the extra contribution is $16$. For $G=\mathbb Z_5^2$ there are $6$ subgroups of order $5$, giving an extra $96$. It is the action on the $4$ nonzero cosets which accounts for the prime $5$.
+
+\section{Even orders and jumps on a circle}
+
+In odd order the equation $2x=r$ has exactly one solution for every $r$. In even order it has either no solution or as many solutions as $2x=0$. We will see both effects when we count the translates of a cycle that can be identified by a rotation.
+
+We give a formula valid for all finite abelian groups. Denote by $2G$ the image of doubling. Write
+$$h=|G[2]|,\qquad c_j=|\{r\in 2G:\operatorname{ord}(r)=j\}|,\qquad j=2,4.$$
+For $r,t\in G$ put
+$$b(r,t)=\begin{cases} h^2 & r,t\in 2G,\\ \frac{h^2}{2} &\text{exactly one of }r,t\text{ belongs to }2G,\\ 0 & r,t\notin 2G. \end{cases}$$
+Thus the weight depends only on which of the $2$ elements are doubles.
+
+\begin{samepage}
+\begin{theorem}
+The generic defect of the quarter-turn family is
+$$B(G)+4h(|G[5]|-1)+h c_2+2h c_4+\sum_{\gcd(\operatorname{ord}(r),\operatorname{ord}(t))=2} b(r,t),$$
+where the sum is over ordered pairs.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Keep $g>1$. Put $M=L+RL$, $A=G^2/L$ and $J=M/L$. We will first regard indicators of cosets of $L$ as indicators of points in $A$. The function
+$$f=P_C+R^2P_C=2([u]+[-u])-[u+e]-[u-e]-[-u+e]-[-u-e]$$
+has to satisfy $Rf=-f$ on $G^2$. In particular it must be invariant under $RL$ as well as under $L$, so it is constant on cosets of $J$ in $A$. We do not assume that $R$ acts on $A$ unless $RL=L$. It always acts on $G^2/M$.
+
+\medskip
+\noindent\textit{Vanishing under inversion.}
+We have $f=0$ exactly when $g=2$ and $2u=e$ in $A$. Indeed neither translate of $u$ can equal $u$, so both have to equal $-u$. In this case the equation $Rf=-f$ is automatic. There are solutions precisely when $e\in 2G^2+L$, that is, when $r\in 2G$ or $t\in 2G$ by reduction modulo doubles. The number of solutions is then
+$$|A[2]|=|A/2A|=\frac{h^2}{|\operatorname{image}(L\to G^2/2G^2)|}.$$
+This gives the sum of the $b(r,t)$.
+
+\medskip
+\noindent\textit{The remaining possibilities.}
+If $f\ne0$, its positive support in $A$ is exactly $\{u,-u\}$. In fact the coefficient at $u$ is positive unless both translates of $-u$ equal $u$, the case just treated. Thus $|J|$ is $1$ or $2$ by translation invariance.
+
+Suppose first $J=0$, so $RL=L$ and $r,t$ generate a common cyclic subgroup $K$ of order $g$. If $g>2$, the $2$ distinct translates of $u$ belong to $\{-u,Ru,-Ru\}$ as in Section 3. They cannot be $Ru,-Ru$, since $2u=0$ would make the latter $2$ equal. As before $10u=0$ and $e=\pm2u$, so $g=5$. The component of odd order gives the count of Section 3 on the odd part of $G$. On the component of order a power of $2$ the class of $u$ must be fixed by $R$, since $3u=\pm Ru$ and that component has order dividing $2$. It is therefore $(x,x)$ with $2x=0$. Every such choice works, multiplying the previous count by $h$.
+
+For $J=0$ and $g=2$ we have $r=t$ of order $2$ and $Re=e$ in $A$. Since $f\ne0$, one must have $u+e=Ru$ or $u+e=-Ru$. Applying the corresponding rotation twice gives $2u=0$, so the $2$ conditions coincide. Conversely $u+e=Ru$ interchanges the signs of $f$. In representatives $(x,y)$ the equation reads
+$$(-x-y,x-y)=(r,0)\quad\text{or}\quad (0,r).$$
+Each right side has $h$ solutions if $r\in2G$ and none otherwise. Dividing by $|L|=2$ gives the contribution $hc_2$ over these shifts.
+
+\medskip
+\noindent\textit{$2$ cosets in each part.}
+It remains to consider $|J|=2$. Then $u,-u$ are distinct and form one $J$-coset. Thus $2u$ is the nonzero element of $J$. Passing to $G^2/M$, we find just one positive point. Anti-invariance forces just one negative point, which must be its rotation. The exact conditions, in representatives in $G^2$, are
+$$2u\in M\setminus L,\qquad e\notin M,\qquad 2e\in M,\qquad Ru-u\in e+M.$$
+Indeed $e\in M$ would give zero after summing over $J$ and hence zero before summing by invariance. Conversely the first condition makes $\{u,-u\}$ a full $J$-coset in $A$. The next $2$ make both its translates the same other coset, and the last condition exchanges the positive and negative cosets under rotation, since $R^2u=-u$.
+
+As $2e\in M$, the integer $g$ divides $4$. The inclusion $2RL\subset L$ shows that on the odd part of the group the $2$ projected directions generate the same subgroup. Its order divides $g$ and is therefore one. Both $r,t$ now have orders powers of $2$, at least $2$. The inclusion also provides an integer $a$ with
+$$2t=ar,\qquad -2r=at.$$
+The orders of $r,t$ must coincide. For example, if the order of $r$ were larger, the element $-2r$ would have order at least that of $t$, forcing equality there and $a$ odd. The first equation would then be impossible. Hence both orders are $g=2$ or both are $g=4$.
+
+If $g=2$, the $2$ distinct involutions $r,t$ must be independent, since otherwise $J=0$. The group $M$ is generated by $(r,t),(t,r)$. From $(R-I)u\in e+M$ we get
+$$2u\in -(R+I)e+(R+I)M\subset\{(r,r),(t,t)\}.$$
+Both possibilities lie outside $M$, a contradiction.
+
+If $g=4$, then $2e\notin L$ and $2e+L$ generates $J$. Hence $R(-r,t)\in 2e+L$. Comparing coordinates we obtain $t\in\langle r\rangle$, so $t=r$ or $t=-r$. For either choice,
+$$M=\{(ar,br):a=b\ (2)\},\qquad e+M=\{(ar,br):a+b=1\ (2)\}.$$
+Here $a,b$ range modulo $4$. Writing $u=(x,y)$, solve $(-x-y,x-y)=(ar,br)$. This gives
+$$2u=((b-a)r,-(a+b)r).$$
+When $t=r$, $L$ is the antidiagonal and $2u\notin L$ means $a$ odd. When $t=-r$, $L$ is the diagonal and $2u\notin L$ means $b$ odd. In both cases $4$ choices of $(a,b)$ remain. Each yields $h$ solutions if $r\in2G$, since $b-a$ is odd and $y=x-br$, and none otherwise. Dividing by $|L|=4$ and counting both signs of $t$ gives $2hc_4$. This exhausts the possibilities.
+\end{proof}
+
+Here are some values obtained independently by summing the exponent vectors on the orbits in Section 2. The program \texttt{check.py} runs \texttt{generic.py} for this comparison.
+$$\begin{array}{|c|rrrrrr|}\hline
+G&\mathbb Z_4&\mathbb Z_5&\mathbb Z_8&\mathbb Z_{10}&\mathbb Z_2\times\mathbb Z_4&\mathbb Z_4^2\\
+\hline
+B(G)&48&65&256&520&384&2560\\
+\text{Quarter-turn}&62&81&302&552&500&3292\\ \hline
+\end{array}$$
+In particular for a group whose elements of order a power of $2$ all have order at most $2$, only the term $4h(|G[5]|-1)$ can remain beyond $B(G)$.
+
+\subsection*{Jumps on a circle}
+
+Consider the circle of phase tables $Q_z$ given by $(Q_z)_{ib}=z^{a_{ib}}$ with integral exponents. For each cycle $C$ of translation by $(-r,t)$, the exponent of $z$ in the product of its rectangle quotients is
+$$n_C=\sum_{(i,b)\in C}(2a_{ib}-a_{i-r,b}-a_{i+r,b}).$$
+We can read the entire defect function from these integers.
+
+\begin{samepage}
+\begin{proposition}
+The generic value on this circle is the number of cycles with $n_C=0$. At a point of finite order $l$ the increase over that value is
+$$\left|\{C:n_C\ne0,\ l\,\big|\,n_C\}\right|.$$
+There are no other jumps.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+By Theorem~\ref{cyclecount} a cycle contributes exactly when $z^{n_C}=1$. Each exceptional cycle therefore contributes on a finite cyclic subgroup, and there are only finitely many such cycles.
+\end{proof}
+
+As an example take $G=H=\mathbb Z_3$ and $(Q_z)_{ib}=z^{\mathbf{1}_{i\ne0}\mathbf{1}_{b\ne0}}$. The axis contribution is $3\cdot5+3\cdot5-9=21$. A mixed cycle is a line $b=\lambda i+h$ for one of the $2$ slopes $\lambda=\pm1$. Denote the products of the entries along the $3$ parallel lines by $P_0,P_1,P_2$, now using $P_h$ for a scalar. The cycle monomial of line $h$ is $P_h^2/(P_{h-1}P_{h+1})$, since the $2$ single-coordinate translations give the $2$ other lines.
+
+For either slope the line products are $(z^2,z,z)$, giving the monomials $z^2,z^{-1},z^{-1}$. Each slope has $2$ orientations. Thus $4$ cycles contribute at both signs and $8$ further cycles at one, giving
+$$d(H_z)=21+4\mathbf{1}_{z^2=1}+8\mathbf{1}_{z=1}.$$
+The count is verified by \texttt{examples.py} at the $2$ exceptional points and $2$ other roots of unity.
+
+There is a similar formula on a torus with several parameters. For $(Q_z)_{ib}=\prod_j z_j^{a_{ibj}}$, replace $n_C$ by the vector of the corresponding exponents. Each jumping equation defines a union of translates of a codimension one subtorus. Its number of components is the greatest common divisor of the nonzero entries of the exponent vector, by an integral change of basis sending that vector to a multiple of the first basis vector.
+
+\section{Rational velocities}
+
+The preceding calculations used arbitrary real phase velocities. Rationality concerns the original entries of the velocity array, before the Fourier change of variables. Even for a rational array its Fourier coefficients can be complex. The restriction is that changing the primitive root of unity permutes those coefficients in a prescribed way.
+
+The question in \cite{first} is whether the real space of first order deformations of a Butson matrix always has a rational basis. This holds for Fourier matrices. The answer is negative in general, as shown by Blackthorn's example of order $6$ at level $8$ with $(d,d_{\mathbb Q})=(15,12)$ in \cite{bblevel}, and by the order $10$ example in \cite{mcw}. We first exhibit a gap inside our commuting families. By a Butson matrix of level $s$ we mean a complex Hadamard matrix with entries among the $s$-th roots, with $s$ minimal when giving a level for a specific example \cite{but}.
+
+For $G=H=\mathbb Z_p$ with the usual pairings, $B=B_0=B(G)=3p^2-2p$. The rational row and column phase velocities together with the rational table velocities $A_{ia,jb}=L_{ib}$ give exactly $2p^2-1+(p-1)^2=B$ independent directions. Indeed the overlap consists of the row and column functions of $L$. These directions have only axis modes in the transform of Section 1.
+
+\begin{samepage}
+\begin{theorem}\label{pmonomial}
+For every prime $p\ge5$, put $w=e^{2\pi i/p}$ and $Q_{ib}=w^{i^2b^2}$. Then
+$$d(F_p\otimes_Q F_p)=p^3+p^2-p,\qquad  d_{\mathbb Q}(F_p\otimes_Q F_p)=3p^2-2p.$$
+Thus the row, column and table velocities span the rational solution space.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+The weight for the shift $(-r,t)$ has exponent
+$$E_{r,t}(i,b)=-rt(2i-r)(2b+t)\ (p).$$
+On a nonzero shift cycle this is a quadratic polynomial in the step index. The sums of $1,k,k^2$ over $\mathbb Z_p$ vanish modulo $p$ for $p\ge5$. Thus every cycle survives, giving $p^2+(p^2-1)p$.
+
+For the rational count, compare the value obtained after $2$ ordinary steps with that obtained by doubling the step size. With an arbitrary velocity the $2$ calculations concern different Fourier coefficients. With a rational velocity we can bring them to the same coefficient by changing the primitive root.
+
+If $A$ is rational, the automorphism $w\to w^{1/2}$, with $1/2$ taken in $\mathbb Z_p$, carries $X^{2r,2t}$ to $X^{rt}$. One step of the former equation after this automorphism and $2$ steps of the latter have the same endpoints. Their exponents differ, since
+$$E_{r,t}(i,b)+E_{r,t}(i-r,b+t)-\frac12 E_{2r,2t}(i,b)=2r^2t^2 .$$
+For $rt\ne0$ this forces every corresponding coefficient to vanish. The axis directions already give the claimed rational dimension.
+\end{proof}
+
+\medskip
+\noindent\textit{An example of order $9$.}
+Take $G=H=\mathbb Z_3$ and $Q_{11}=Q_{22}= i$, with all other entries $1$. A mixed cycle is a line $b=\lambda i+h$, $\lambda=\pm1$. Denote the products of $Q$ on the $3$ parallel lines by $P_0,P_1,P_2$. The weight product on line $h$ is $P_h^2/(P_{h-1}P_{h+1})$, since the $2$ single-coordinate translates give the $2$ other lines. The lists are
+$$\lambda=1:\ (-1,1,1),\qquad \lambda=-1:\ (1, i, i).$$
+Only the main diagonal survives, once for each orientation, so $d=21+2=23$. The automorphism of the $12$th roots given by the $7$th power fixes the cube roots and sends $ i$ to $- i$. For rational $A$ it fixes the transformed unknowns. A diagonal step from $(0,0)$ has weight $ i$, hence both surviving mixed cycles must vanish. This gives $d_{\mathbb Q}=21$.
+
+Both tables are symmetric. The prime-level examples also satisfy $Q_{ib}=Q_{b,-i}$. Thus the order $9$ example belongs to the symmetric construction of Section 3 after a change of columns, and the prime-level examples belong to both constructions after the respective column permutations. These permutations preserve the $2$ defects.
+
+\medskip
+\noindent\textit{A smaller rectangular example.}
+Take $G=\mathbb Z_2$, $H=\mathbb Z_3$, and give $Q$ first row $(1,1,1)$ and second row $(1, i,1)$. Here $d=3\cdot5=15$. Each of the $2$ mixed shifts has a single cycle of length $6$ with a weight equal to $ i$ or $- i$ somewhere on it. The same automorphism fixes the Fourier coefficients of rational velocities and negates this weight, eliminating both cycles. The $11$ row and column directions and the $2$ dephased table directions are rational, so $d_{\mathbb Q}=13$.
+
+The example of order $6$ distinguishes rationality from constancy of the ordinary defect. The entire rectangular table torus has the same ordinary defect, yet the rational defect can drop. Section 1 gives the rational value $15$ at the undeformed table.
+
+The rank tests of \texttt{examples.py} start with the actual linearized equations in orders $6,9,25$. We remove the axes of the velocity array, specialize a primitive root of the given level to a root of the same order modulo $61$, and restore $2N-1$ directions. Keeping the $2$ conjugate systems bounds the real dimension from above. Keeping every Galois conjugate bounds the dimension of rational solutions from above. Indeed a nonzero minor after specialization was nonzero before specialization, and rational solutions remain solutions under all the conjugates. The respective upper bounds are
+$$(15,13),\qquad(23,21),\qquad(145,65),$$
+in agreement with the proofs. This verifies small instances independently of the reduction to cycles.
+
+The comparison of $2$ paths used above gives an exact rational formula without a restriction on the $2$ groups. Take a common multiple $s\ge2$ of the orders of the table entries and the exponents of the groups. Recall that to each shift we attach a translation and a rectangle quotient
+$$T(i,b)=(i-r,b+t),\qquad c_{r,t}(i,b)=\frac{Q_{ib}Q_{i-r,b+t}}{Q_{i-r,b}Q_{i,b+t}}.$$
+A cycle survives when the product of its quotients is one.
+
+To see the general test, replace a primitive $s$th root by its $u$th power, with $\gcd(u,s)=1$. On the Fourier indices this multiplies both frequencies by $u$. To finish at frequencies $r,t$ we must therefore start with $ar,at$, where $au=1\ (s)$. The large step advances us as far as $a$ ordinary steps. The following condition says that both ways of computing the new value agree.
+
+\begin{samepage}
+\begin{theorem}\label{descent}
+For a root of unity table $Q$, the defect $d_{\mathbb Q}(F_G\otimes_Q F_H)$ counts the surviving cycles for which
+$$\prod_{j=0}^{a-1} c_{r,t}(T^jx)=c_{ar,at}(x)^u$$
+at every vertex $x$ and for every unit $u$ modulo $s$, where $1\le a<s$ and $au=1\ (s)$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Over the cyclotomic field intersect the nullspaces of all conjugates of the linearized Hadamard equations for ordered pairs of rows. This intersection has a rational basis. For instance the reduced row echelon form of the stacked equations is unchanged by each automorphism by uniqueness. Its rational nullspace consists exactly of the rational velocities. Apply a single Fourier change of variables to this intersection. In the conjugate system indexed by $u$ each entry of the Fourier matrices is raised to the power $u$, so its mode $(ar,at)$ is precisely the original Fourier coordinate $(r,t)$. It advances by $T^a$ with weight $c_{ar,at}^u$. On each surviving cycle the original equations leave one free value. Comparing the $2$ paths to the same vertex either preserves this value without restriction or forces it to vanish. Distinct cycles never interact.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}
+Let $G,H$ be vector spaces over $\mathbb F_p$ for an odd prime $p$, $N=|G||H|$, and $Q_{ib}=w^{q(i,b)}$ for a polynomial homogeneous of degree $2$ separately in both arguments, with $w$ a primitive $p$th root. Then
+$$d_{\mathbb Q}=N+\frac{(Z-1)N}{p},\qquad
+d=\begin{cases}N+\frac{(N-1)N}{p}&p\ge5,\\ N+\frac{(Z-1)N}{p}&p=3,\end{cases}$$
+where $Z$ is the number of pairs $(r,t)$ with $q(r,t)=0$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+By linearity of exponents use one product of quadratic forms $F(i)J(b)$. With $A=F(i+r)-F(i)-F(r)$ and $B=J(b+t)-J(b)-J(t)$, the exponent at step $j$ is
+$$(A-(2j+1)F(r))(-B-(2j+1)J(t)).$$
+For every nonzero shift sum over $p$ steps. The result vanishes for $p\ge5$ and is $2q(r,t)$ for $p=3$. For the rational test sum over $a$ steps and subtract $a^{-1}$ times the exponent of the single enlarged rectangle. This replaces the odd integers $2j+1$ by their mean $a$ in the subtracted sum. The difference is
+$$\sum_{j=0}^{a-1}(2j+1-a)^2 q(r,t)=\frac{a(a^2-1)}3 q(r,t),$$
+where the integer coefficient is computed before reduction. Taking $a=2$ shows necessity of vanishing, and the identity proves sufficiency. The zero shift contributes $N$ singletons.
+\end{proof}
+
+The independent path test in \texttt{descent.py} recovers the examples above and also treats a nonseparable sum of $2$ products in characteristic $3$.
+
+\subsection*{Keeping the level fixed}
+
+For a Butson matrix, its exact level in the sense of Blackthorn \cite{bblevel} is the smallest $k$ for which rephasing puts all entries in the group $\mu_k$ of $k$th roots. The dephased matrix then has entries in $\mu_k$, since each entry is a quotient of $4$ entries unaffected by rephasing. Blackthorn proved that for $k\notin\{1,2,3,4,6\}$ the infimum of $d_{\mathbb Q}/d$ at exact level $k$ is zero when the order is allowed to vary. What prevents this in a deformed Fourier product is the presence of many grids on which the phase table is constant.
+
+\begin{samepage}
+\begin{theorem}\label{fixedlevel}
+Suppose $D=F_G\otimes_Q F_H$ has order $N$ and can be rephased to have entries in $\mu_k$, with $k\ge2$. There is a constant $c_k>0$ depending only on $k$ such that
+$$d_{\mathbb Q}(D)\ge c_kN^2,\qquad \frac{d_{\mathbb Q}(D)}{d(D)}\ge c_k.$$
+If $d'(D)>0$ we also have $d'_{\mathbb Q}(D)/d'(D)\ge c_k/16$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Dephasing at the $2$ zero indices replaces $Q_{ib}$ by $Q_{ib}Q_{00}/(Q_{i0}Q_{0b})$. With this normalization the choices $a=j=0$, $a=b=0$ and $i=j=0$ in the product formula recover $Q$, $\alpha$ and $\beta$ respectively. All $3$ have entries in $\mu_k$. For any $x\in G$, row $kx$ of the first Fourier matrix is the entrywise $k$th power of row $x$. It therefore consists of ones. Since the rows are distinct we have $kx=0$, and the same argument works for $H$.
+
+Consider the $N^2$ choices of a point $(i,b)$ and a shift $(-g,h)$. We look for choices such that
+$$Q_{i+ug,b+vh}\quad\text{is independent of }(u,v)\in\mathbb Z_k^2.$$
+Repeated points are allowed. The property is constant around the cycle. Every rectangle quotient there equals one, even when the shift is multiplied by an integer. Thus Theorem~\ref{descent} counts the cycle in the rational defect. Its length divides $k$.
+
+Choose $r$ by the Hales-Jewett theorem \cite{hj} for an alphabet of $k^2$ letters and $k$ colors. Choose $i_0,g_1,\ldots,g_r$ uniformly in $G$ and $b_0,h_1,\ldots,h_r$ uniformly in $H$, all independently. Color a word $((u_j,v_j))_{j=1}^r$ in the alphabet $\mathbb Z_k^2$ by the entry
+$$Q_{i_0+\sum_j u_jg_j,\,b_0+\sum_j v_jh_j}.$$
+There is a monochromatic line. This means we can fix some letters and put the same variable letter $(u,v)$ in all the remaining positions, with their set $J$ nonempty, so that the color never changes.
+
+For any one line fixed in advance, the point $(i,b)$ obtained by taking the variable letter $(0,0)$ is uniform. It is independent of the $2$ uniform steps
+$$g=\sum_{j\in J}g_j,\qquad h=\sum_{j\in J}h_j.$$
+Thus the probability that this line is monochromatic equals the fraction of choices we seek. There are $L=(k^2+1)^r-k^{2r}$ lines, and at least one succeeds in each coloring. The fraction is therefore at least $1/L$. Dividing the count by $k$ proves the first assertion with $c_k=1/(kL)$, since $d\le N^2$.
+
+For $N\ge4/c_k$, subtracting $2N-1$ leaves at least $c_kN^2/2$ rational dimensions. For smaller $N$ with $m,n\ge2$ the dephased table parameters already give $(m-1)(n-1)\ge N/4$ rational dimensions, hence a fraction at least $1/(4N)>c_k/16$. With one trivial factor both defects agree by Section 1.
+\end{proof}
+
+This bound is uniform over all phase tables at the given level, including both commuting constructions. In the products considered here only the phase table is deformed. For instance the inner Fourier permutation may depend on the block in the more general constructions of \cite{bblevel}.
+
+\section{Prime levels and Fourier blocks}
+
+Take $G=\mathbb F_p^a$, $H=\mathbb F_p^b$ for an odd prime $p$, with Fourier matrices $(w^{\langle i,j\rangle})$ and $(w^{\langle a,y\rangle})$, using the usual scalar products over $\mathbb F_p$. Write $Q_{iy}=w^{q(i,y)}$ with $w=e^{2\pi i/p}$. Every function $q$ has a unique reduced polynomial, of degree at most $p-1$ in each scalar coordinate, by interpolation. A monomial has bidegree $(j,k)$ when the $2$ groups of variables have total degrees $j,k$. Terms of degree at most one in either group may be discarded. Indeed a function of one variable group is removed by rephasing, and $\langle i,f(y)\rangle$ or $\langle h(i),y\rangle$ is removed by a permutation within each column or row block. This preserves both defects and the law at level $p$.
+
+At this point the test involves only sums in $\mathbb F_p$. For example, multiplying $4$ powers of $w$ with signs $+,-,-,+$ amounts to taking the corresponding alternating sum of their exponents. Thus we can regard the list of cycle tests as a matrix acting on the vector of entries of $q$.
+
+Let $\Phi(q)$ have one entry for each cycle with its shift, the exponent modulo $p$ of its weight product. This is a linear map over $\mathbb F_p$. Put
+$$c_a(j)=[z^j](1+z+\ldots+z^{p-1})^a.$$
+This is the number of reduced monomials of degree $j$ in the $a$ coordinates of $G$.
+
+\begin{samepage}
+\begin{theorem}\label{fluxrank}
+The kernel of $\Phi$ is spanned by the reduced monomials with $\min(j,k)\le1$ or $j+k\le p$. In particular
+$$\operatorname{rank}\Phi=\sum_{\substack{j,k\ge2\\j+k>p}} c_a(j)c_b(k).$$
+These kernel tables are exactly the ones of maximal ordinary defect $N+(N-1)N/p$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+First let $a=b=1$. For $m\ne0$ write $S_m(c)=\sum_x q(x,mx+c)$. A mixed shift $(-r,t)$ with $m=-t/r$ gives, on the line of intercept $c$, the exponent
+$$2S_m(c)-S_m(c+t)-S_m(c-t).$$
+Thus all exponents vanish if and only if each $S_m$ is affine in $c$, since taking $t=1$ makes consecutive differences constant. For $x^jy^k$ only the powers $x^{p-1},x^{2(p-1)}$ in the line expansion can have nonzero sum, and the latter contributes a constant. For $2\le l\le p-1$ the coefficient of $c^l$ comes from $j+k=p-1+l$ and equals
+$$-\binom{k}{p-1-j}m^{p-1-j}.$$
+For fixed $l$ the powers of $m$ occurring here are distinct and at most $p-1-l$. None of the indicated binomial coefficients vanishes modulo $p$. A polynomial of this degree vanishing at all $p-1$ nonzero slopes is zero. This proves the claim in the plane.
+
+In general apply the plane result to
+$$q(i+xr,y+zt)\qquad(x,z\in\mathbb F_p)$$
+on every pair of affine lines. The mixed shifts on these planes exhaust the mixed shifts in the original problem. Reduction of powers of $x,z$ can only lower the degrees, so each stated kernel monomial works. Conversely take a monomial $i^\alpha y^\beta$ of bidegree $(j,k)$ with $j,k\ge2$ and $j+k\ge p+1$. Choose $2\le u,v\le p-1$ with $u+v=p+1$, $u\le j$, $v\le k$. Choose multi-indices $\gamma\le\alpha,\eta\le\beta$ of degrees $u,v$. The coefficient of $x^uz^v$ in the reduced restriction contains the monomial
+$$i^{\alpha-\gamma}r^\gamma y^{\beta-\eta}t^\eta$$
+times the original coefficient and a product of nonzero binomial coefficients. No other term can give this monomial, even after reduction of powers of $x,z$, since the exponents of $r,t$ specify the powers before reduction. All coordinate exponents in $i,r,y,t$ are already reduced. This coefficient function vanishes for all choices by the plane result, including zero directions where the assertion is automatic. Uniqueness of reduced polynomials now kills the original coefficient. The last claim follows from Theorem~\ref{cyclecount}, since the upper bound counts all cycles.
+\end{proof}
+
+For $a=b=1$ the rank is $(p-1)(p-2)/2$, out of $(p-2)^2$ coefficients after the indicated permutations and rephasings. At $p=5$, \texttt{prime5.py} counts the zeros of the $80$ mixed forms on the $5^6$ image representatives and multiplies by $5^3$. Independently \texttt{prime5\_orbits.cu} sums the rectangle exponents on the $5^9$ tables. Both give the following counts of coefficient tables, with no further identifications.
+$$\begin{gathered}
+\begin{array}{|c|rrrrrrr|}\hline
+d&65&73&75&77&79&81&83\\
+\hline
+\text{Count}&6500&50000&100000&550000&200000&375000&200000\\ \hline
+\end{array}\\[4pt]
+\begin{array}{|c|rrrrrr|}\hline
+d&85&87&89&97&105&145\\
+\hline
+\text{Count}&156000&200000&50000&62500&3000&125\\ \hline
+\end{array}
+\end{gathered}$$
+The $125$ tables in the last column are the $5^3$ elements of the kernel on the $9$ remaining coefficients.
+
+There is a different restriction test for the rational defect. For an affine line $U$ put
+$$W_U=\left\{z\in\mathbb F_p^U:\sum_x z_x=0,\quad\sum_x z_x x=0\right\}.$$
+For lines $U\subset G,V\subset H$ and an affine bijection $f:U\to V$, define $B_f(x,y)=q(x,f(y))$ for $x,y\in U$, viewing this matrix as a bilinear form.
+
+\begin{samepage}
+\begin{theorem}\label{affinematch}
+Let $J$ count triples $(U,V,f)$ for which $B_f$ restricts to an alternating form on $W_U$. Then
+$$d_{\mathbb Q}=B_0+(p-1)J.$$
+The rational defect reaches $N+(N-1)N/p$ precisely when every monomial of $q$ has degree at most one in at least one variable group. These are exactly the products equivalent to $F_{G\times H}$ under row and column permutations and rephasings.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+A mixed cycle is the graph of such a bijection and occurs for $p-1$ choices of generator. Parametrize its first line so one step adds one. Write $B=B_f$ in these coordinates and set
+$$D(x,y)=B(x,x)+B(y,y)-B(x,y)-B(y,x).$$
+Survival means that $D(x,x+1)=g(x+1)-g(x)$ for some function $g$. By Theorem~\ref{descent}, with $s=p$, the additional rational condition is precisely
+$$D(x,y)=(y-x)(g(y)-g(x))\qquad(x,y\in\mathbb F_p).$$
+Indeed, the enlarged step $y-x$ has Galois multiplier $(y-x)^{-1}$ for distinct endpoints. This identity says that the symmetric part of $B$ is
+$$h(x)+h(y)+\frac{xg(y)+yg(x)}2$$
+for a suitable $h$, obtained by taking $2h(x)=B(x,x)-xg(x)$. Equivalently it vanishes as a bilinear form on $W_U\times W_U$. To see the converse, extend the $2$ independent linear functionals with coefficient lists $1,x$ to a basis of the dual space. In this basis every surviving term of the symmetric form contains at least one of the $2$ functionals. This gives the displayed expression. The condition is intrinsic to $f$, hence independent of generator.
+
+At equality all bijections work. Fix one, and denote its restricted form by $B$. Composing the bijection with translation by one on the input line shows that $B(v,Tw)$ is alternating as well, where $T$ is the cyclic shift on $W_U$. Consequently $B(Tv,w)=B(v,Tw)$. This module is cyclic for $T$. Indeed in $\mathbb F_p[z]/((z-1)^p)$ the vectors of $W_U$ correspond to polynomials whose value and first derivative vanish at one, so they are generated by $(z-1)^2$ under multiplication by $z$. For a cyclic vector $v$, the value $B(T^jv,T^kv)=B(v,T^{j+k}v)$ is symmetric in $j,k$. Alternation in odd characteristic forces $B=0$.
+
+The spaces $W_U$, extended by zero, span the space of all affine dependencies in $G$. Its annihilator consists of the functions affine on every line, which are affine on $G$ by the midpoint identity after subtracting the value at zero. The same holds on $H$. Hence $q$ pairs the $2$ full spaces of affine dependencies to zero. In the reduced monomial bases this says exactly that all coefficients of bidegrees $j,k\ge2$ vanish. The permutations and rephasings above then give the ordinary Fourier matrix. Conversely that matrix has maximal rational defect by Section 1 and both defects are invariant under equivalence.
+\end{proof}
+\subsection*{Permuting the Fourier blocks}
+
+Blackthorn \cite{bb25} studies a larger family in order $25$. The inner Fourier labels can be permuted independently in the different blocks. The estimate $p(p-1)(p-2)$ in \cite{bblevel} concerns the family with a single transposition. We give the sharp upper bound $p(p-1)^2$ when all permutations and tables are allowed.
+
+\begin{samepage}
+\begin{theorem}\label{blockgap}
+Let $p\ge5$ be prime, let $\pi_k$ be permutations of $\mathbb F_p$ and let $q:\mathbb F_p^2\to\mathbb F_p$. For $w=e^{2\pi i/p}$ consider the matrix
+$$M_{(s,a),(k,t)}=w^{ak+\pi_k(s)t+q(s,k)},\qquad s,a,k,t\in\mathbb F_p.$$
+This is a Hadamard matrix and its defects satisfy
+$$d-d_{\mathbb Q}\le p(p-1)^2,\qquad \frac{d'_{\mathbb Q}}{d'}\ge\frac{1}{p+1}.$$
+Both bounds are attained for $\pi_k=\mathrm{id}$ and $q(s,k)=\lambda s^u k^v$ whenever $\lambda\ne0$, $u,v\ge2$ and $u+v\le p$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+For distinct rows, sum first over $t$ if the $2$ outer labels differ, and over $k$ otherwise. This gives orthogonality for arbitrary phases in place of $w^{q(s,k)}$. In particular the velocities $V_{(s,a),(k,t)}=L(s,k)$ are allowed. Together with the row and column velocities they give
+$$d_{\mathbb Q}\ge 2p^2-1+(p-1)^2=3p^2-2p,$$
+since the overlap consists exactly of the tables $L(s,k)=f(s)+g(k)$.
+
+For the upper bound we use the Fourier coordinates of \cite{bb25}, with $p$ in place of $5$. Put
+$$X(s,b,k,x)=\sum_{a,t}w^{bt-ax}V_{(s,a),(k,t)}.$$
+Multiply the equation for rows $(s,a),(r,c)$ by $w^{-aj+ck}$ and sum over $a,c$. In the term containing the first velocity the sum over $c$ selects block $k$, and in the other term the sum over $a$ selects block $j$. For $j=k+x$ and $r=\pi_k^{-1}(\pi_k(s)-b)$ this gives
+$$X(s,b,k,x)=w^E X(r,\pi_j(s)-\pi_j(r),j,x),$$
+where the exponent is the alternating sum on a rectangle,
+$$E=q(s,j)-q(r,j)+q(r,k)-q(s,k).$$
+The step is invertible. Indeed $j,x$ recover $k$, and $r$ and the new difference recover $s$. Each cycle contributes at most one dimension by the complexification argument of Section 1. The $p^2$ states with $b=x=0$ are fixed. If $x\ne0$, advancing by $x$ in the block index requires at least $p$ steps to close. When $x=0$ and $b\ne0$, the label $\pi_k(s)$ decreases by $b$ and the cycle has length $p$. Hence
+$$d\le p^2+\frac{p^4-p^2}{p}=p^3+p^2-p.$$
+This gives the gap, and subtracting $2p^2-1$ from the $2$ dimension bounds gives the ratio.
+
+For the indicated monomials the ordinary defect is maximal by Theorem~\ref{fluxrank}. On the other hand, both $s^u$ and $k^v$ are nonaffine, since their degrees are between $2$ and $p-2$. After any affine matching the restricted bilinear form of Theorem~\ref{affinematch} therefore has rank $1$. An alternating form has even rank, so no mixed cycle contributes to the rational defect. This gives equality in both estimates.
+\end{proof}
+
+For $p=5$ the $4$ classes attaining the gap $80$ in \cite{bb25} have representatives
+$$s^2k^2,\qquad 2s^2k^2,\qquad s^3k^2,\qquad s^2k^3.$$
+All $4$ occur in the theorem. The first belongs to both commuting constructions of Section 3, with full dimensions $145,65$ and dephased dimensions $96,16$.
+
+\section{The largest and smallest numbers of ones}
+
+In this section we change the row and column phases of a fixed matrix. The defect stays the same throughout. The number of entries equal to $1$ can change considerably. Can we always make this number as large as the defect, or as small? These are separate questions, and each has a negative answer.
+
+Write $L(K)$ for the number of entries equal to $1$. The $2$ examples here concern the undephased defect, as in \cite{first}.
+
+\begin{samepage}
+\begin{theorem}
+There exists a Butson matrix $D$ of order $72$ with $d(D)=1188$ such that $L(K)\le1152$ for every Hadamard matrix $K$ equivalent to $D$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Use $G=\mathbb Z_2^3$, $H=\mathbb Z_3^2$ with the usual dot products, and number their elements from zero, starting with the identity. With $i,b$ now denoting these integer labels set
+$$w=e^{\frac{2\pi i}{6\cdot9^7}},\qquad Q_{0b}=1,\qquad  Q_{ib}=w^{b9^{i-1}}\quad(1\le i\le7).$$
+For $D=F_G\otimes_Q F_H$, the coprime orders give $d(D)=(8+7\cdot4)(9+8\cdot3)=1188$.
+
+Row and column permutations preserve the count, so allow arbitrary row and column phases. Choose one row $(i,a_i)$ for each $i$ and one column $(j_b,b)$ for each $b$. View the ones in this $8\times9$ submatrix as edges of a bipartite graph. A simple cycle would force the alternating product of the corresponding $Q_{ib}$ to be a $6$th root, since the row and column phases cancel. Its exponent is a difference of $2$ base-$9$ integers between $0$ and $9^7-1$. At each nonzero row on the cycle their digits differ, and at least one such row occurs. The difference cannot be divisible by $9^7$. Thus the graph is a forest with at most $16$ edges. Under independent uniform choices each entry is sampled with probability $1/72$, giving $L(K)\le72\cdot16$.
+\end{proof}
+
+This contradicts the proposed upper bound for the defect in \cite{first}. The example is rectangular at the level of the phase table. It tests the general conjecture without requiring that the product belong to either of our equal-factor commuting families.
+
+There is a useful general form of the construction. For groups of sizes $m,n\ge2$ let $s$ be a common multiple of their exponents. Number the elements starting with zero, put $w=e^{2\pi i/(s n^{m-1})}$ and use the table with $Q_{0b}=1$ and $Q_{ib}=w^{b n^{i-1}}$ for $i>0$. Exactly the same forest argument gives
+$$L(K)\le mn(m+n-1).$$
+If the orders are coprime the defect is $d(F_G)d(F_H)$. For $G=\mathbb Z_2^a$, $H=\mathbb Z_3^b$ it equals $mn(m+1)(n+2)/6$. Thus every such pair with $(m+1)(n+2)>6(m+n-1)$ gives another example. For instance, setting $n=9$ allows all $m=2^a$ with $a\ge3$.
+
+\subsection*{The 2 endpoints at order 81}
+
+For a Butson matrix of minimal level $s$ let $\mu$ be the distribution of $L(K)$ when the row and column phases are independently uniform among the $s$-th roots. The following example lies in both of the commuting constructions of Section 3 after the corresponding permutations. Its table is symmetric and unchanged by negating either index.
+
+\begin{samepage}
+\begin{theorem}
+For $G=H=\mathbb Z_3^2$, put $f(x)=x_1^2+x_2^2$, $w=e^{2\pi i/3}$ and $Q_{ib}=w^{f(i)f(b)}$. Then $d(F_G\otimes_Q F_H)=513$ and the endpoints of $\operatorname{supp}\mu$ are $1701,2673$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+In a mixed cycle the rectangle exponents sum in $\mathbb Z_3$ to
+$$\sum_{k\in\mathbb Z_3}  (f(i-kr)-f(i-(k+1)r))(f(b+kt)-f(b+(k+1)t))  = 2 f(r) f(t).$$
+Write $D=F_G\otimes_Q F_H$. The $2$ linear polynomials in $k$ have slopes $-2f(r),-2f(t)$. Both are nonzero for $r,t\ne0$, so $d(D)=81+16\cdot27=513$.
+
+After any cube-root rephasing, $3L(K)=81^2+2\operatorname{Re}\left(\sum_{x,y}K_{xy}\right)$. With independent uniform cube roots as multipliers, the law of the sum is a finite analogue of the glow in \cite{glow}, where the row and column phases are uniform on the full circle. The absolute value of the sum is at most $81\cdot9$ by the operator norm. For the upper endpoint multiply column $(j,b)$ by $w^{-\langle j,b\rangle}$. The sum over $j$ forces $b=i$, giving row sums $9$ times cube roots. For the lower endpoint use the column phase $w^{j_1j_2+(1-j_2^2)f(b)}$. Summing over $j_1$ forces $j_2=-i_1$. With $c=1+i_2^2\ne0$ the row sum becomes
+$$3w^{-i_1i_2}\sum_b w^{cf(b)+\langle a,b\rangle}=-9w^{-i_1i_2-\frac{f(a)}{c}},$$
+by completing the square and using $(1+2w^c)^2=-3$. Removing the remaining cube roots by row phases attains both bounds.
+\end{proof}
+
+\noindent In the second example the minimizing rephasing has $21$ ones in every row, while the maximizing one has $33$. This also answers the switching question of \cite{first} for this particular matrix. Its level is exactly $3$, since it contains a primitive cube root.
+
+In particular $d=513<1701$ contradicts both lower bounds proposed in \cite{first} for the defect in terms of the number of ones. The program \texttt{examples.py} evaluates both optimal rephasings entry by entry and checks the multiplicities of all $3$ cube roots in each row. Both counterexamples use nonconstant phase tables.
+
+The failure of the lower estimate persists at every odd prime level.
+
+\begin{samepage}
+\begin{theorem}\label{alllevels}
+Let $p$ be an odd prime, $k\ge2$, $G=H=\mathbb F_p^k$, $N=p^{2k}$ and
+$$Q_{ib}=w^{\sum_{\nu=1}^k i_\nu^2 b_\nu^{p-1}},\qquad w=e^{\frac{2\pi i}{p}}.$$
+With standard Fourier pairings $F_G\otimes_Q F_H$ has level $p$ and its defect is strictly less than the minimum number of ones under level $p$ rephasing.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+For one coordinate, the $2$ differences in the rectangle exponent at step $j$ have degrees at most $1,p-2$ in $j$ with respective leading coefficients $-2r_\nu^2,-(p-1)t_\nu^{p-1}$. Summing over the field leaves minus the coefficient of $j^{p-1}$. Thus the exponent sum on any nontrivial cycle is twice $\sum_\nu r_\nu^2 t_\nu^{p-1}$. If $Z$ counts its zeros among the shifts, including zero, then
+$$d=N+\frac{(Z-1)N}{p},\qquad Z\le \frac{(2p-1)N}{p^2}.$$
+Indeed, after fixing the other coordinates the first product takes zero $2p-1$ times and each nonzero value at most $2(p-1)$ times.
+
+The level follows by taking a Fourier slice. For any allowed rephasing $K$, each nontrivial entrywise power modulo $p$ is a Galois conjugate and has operator norm $\sqrt N$. Its entry sum therefore has absolute value at most $N^{3/2}$. Filtering for the exponent zero gives
+$$pL(K)\ge N^2-(p-1)N\sqrt N.$$
+The strict comparison follows from $(p-1)N/p^2>1+\sqrt N$, since $\sqrt N\ge p^2$ and $p\ge3$.
+\end{proof}
+
+The program \texttt{descent.py} repeats the counts at orders $72$ and $81$, optimizes the row phases for the $2$ column witnesses at order $81$, and checks the new comparison for small primes. A second implementation in \texttt{cycles.cu} counts each orbit at its least vertex. It gives $1188,513,26625$ in orders $72,81,625$, respectively, the last for Theorem~\ref{alllevels} at $p=5,k=2$. The $2$ column witnesses at order $81$ give $1701$ and $2673$ after row optimization on both implementations.
+
+\section{The first 9 moments}
+
+Suppose we mark a few entries and want all of them to become $1$. If we mark $3$ corners of a rectangle we can always do this by row and column multiplication. The last corner is then forced, since the quotient of the products of opposite corners is unchanged by rephasing. Larger sets of entries lead to the same question around longer circuits.
+
+The $2$ endpoint examples leave open the question in \cite{first} of whether the whole law determines the defect. We record a way of translating this question into a comparison between $2$ kinds of cycle data.
+
+Let $D$ be a matrix of order $N$ with entries in $\mu_s=\{z:z^s=1\}$. Choose $a,b$ independently and uniformly in $\mu_s^N$ and let $L(a,b)$ count the entries equal to $1$ in the matrix $(a_iD_{ij}b_j)$. Writing $E$ for expectation, we have
+$$E\left[\binom{L}{k}\right]=\frac{1}{s^{2N}}\sum_{a,b\in\mu_s^N}\binom{L(a,b)}{k}.$$
+We can count the same objects in the opposite order. First choose the $k$ cells, then ask for the probability that all their entries become $1$.
+
+View a set $S$ of cells as edges between row and column vertices. Let $v(S)$ be the number of incident vertices and $c(S)$ the number of connected components after deleting isolated vertices. Call $S$ balanced if on every simple cycle the alternating product of the matrix entries is one. This is the balance condition for a gain graph \cite{gain}, with the edges directed from rows to columns. The empty set is balanced with $v=c=0$.
+
+\begin{samepage}
+\begin{proposition}
+For the random number of ones $L$ after level $s$ rephasing we have
+$$E\left[\binom{L}{k}\right]=\sum_{\substack{|S|=k\\ S\ {\rm balanced}}}s^{c(S)-v(S)}.$$
+In particular the first $3$ binomial moments depend only on $N,s$. The first term which can detect a cycle is
+$$E\left[\binom{L}{4}\right]=\frac{1}{s^4}\left[\binom{N^2}{4}-\binom N2^2\right]+\frac{R(D)}{s^3},$$
+where $R(D)$ counts rectangles of alternating product $1$.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+For all the selected entries to be one, the row and column multipliers must solve $a_i b_j=D_{ij}^{-1}$ on $S$. Fix a multiplier at one vertex of a component and propagate along a spanning tree. The remaining edges impose exactly the alternating cycle conditions, with no restriction on the multiplier at the starting vertex when the conditions hold. Thus there are $s^{c(S)}$ choices out of $s^{v(S)}$. Summing the probabilities over subsets gives the formula.
+
+An acyclic set of $k$ edges has $v-c=k$. Every set of fewer than $4$ cells is acyclic. A cyclic set of $4$ cells is a rectangle, with $v-c=3$. This proves the last assertion.
+\end{proof}
+
+All binomial moments together recover the law, since the polynomial $E\left[(1+t)^L\right]$ has precisely these coefficients. In the terminology of \cite{families}, $R(D)$ counts the rectangles of flux one, each taken once. The matrix $F_3$ and $2$ level $6$ products of order $4$ are checked by direct enumeration in \texttt{moments.py}.
+
+\medskip
+\noindent\textit{Products of binary groups.}
+At exponent $2$ there is a direct connection between the $2$ counts of cycles.
+
+\begin{samepage}
+\begin{theorem}\label{binarymoment}
+For elementary abelian $2$-groups $G,H$ and an arbitrary phase table $Q$, one has
+$$d(F_G\otimes_Q F_H)=2N-1+\frac{4R(F_G\otimes_Q F_H)}{N^2}.$$
+In particular, at a prescribed finite level the $4$th binomial moment determines the defect, even when the sizes of the $2$ factors are unknown and only their product $N$ is given.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+The case $N=1$ is immediate. Put $m=|G|,n=|H|$ and let $R_{\pm}$ count rectangles of $Q$ with quotient $1$ or $-1$, with each row and column pair unordered. Every mixed shift has order $2$. Its cycles are pairs of opposite corners of such rectangles without the quotient restriction. The product of weights is the square of the quotient in one of its orientations. Each of the $R_{\pm}$ rectangles therefore supplies $2$ cycles. Including the axes gives
+$$d=\frac{N(m+n)}{2}+2R_{\pm}.$$
+Now count rectangles in the whole matrix. When $2$ rows have the same outer label, their ratio splits the columns into $2$ equal sets by a nonconstant binary character. There are $2\binom{N/2}2$ balanced choices of columns. Similarly one can start with columns having the same inner label. Every rectangle counted both ways is balanced. Inclusion and exclusion give
+$$R_0=2\left[m\binom n2+n\binom m2\right]\binom{\frac N2}{2}-N\binom m2\binom n2.$$
+Over each remaining rectangle of $Q$ there are $n^2$ choices of inner row labels and $m^2$ choices of outer column labels. The $2$ Fourier signs multiply to either sign equally often, by varying just one inner row label. Hence $R=R_0+N^2R_{\pm}/2$. Eliminating $R_{\pm}$ proves the formula. The $4$th moment assertion follows from the preceding proposition.
+\end{proof}
+
+The program \texttt{binary\_check.py} compares the $2$ counts directly for $4$ pairs of sizes at level $6$.
+
+\medskip
+\noindent\textit{Products at odd prime level.}
+Use the notation of Theorem~\ref{fluxrank}. Write $M_k(q)=E\left[\binom{L}{k}\right]$ at level $p$. For each unordered triple $S$ of distinct collinear points of $G$ take nonzero coefficients $u_i$ with $\sum_{i\in S}u_i=0$ and $\sum_{i\in S}u_i i=0$. Similarly take $v_y$ for a triple $T$ in $H$. Write $C_3(q)$ for the number of pairs $(S,T)$ satisfying
+$$\sum_{i\in S,\ y\in T}u_i v_y q(i,y)=0.$$
+Each list of coefficients is unique up to a common scalar, so this test depends only on $S,T$.
+
+\begin{samepage}
+\begin{theorem}\label{ninthmoment}
+The moments $M_k(q)$ for $k<9$ are independent of $q$, and
+$$M_9(q)-M_9(0)=\frac{N^3}{p^8}\big(C_3(q)-C_3(0)\big).$$
+The $9$th moment is maximal precisely at the products equivalent to $F_{G\times H}$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Expand $M_k$ as a sum over sets of $k$ cells. For each cell with exponent $z$ after rephasing, use $p^{-1}\sum_{\lambda\in\mathbb F_p}w^{\lambda z}$ for the indicator that the entry is one. Averaging over the rephasings keeps exactly the assignments of coefficients $\lambda$ summing to zero at every physical row and column. Collect the terms by the exponent matrix $C$ of their character in $q$. Thus $C_{iy}$ is the sum of the coefficients in the cells with outer row label $i$ and inner column label $y$. In particular $|\operatorname{supp}C|\le k$.
+
+The invariance under row and column permutations and rephasings used before Theorem~\ref{fluxrank} gives a further restriction without counting any vertex identifications. As a function of $q$ the moment is invariant under addition of any
+$$a(i)+b(y)+\langle i,f(y)\rangle+\langle h(i),y\rangle.$$
+By independence of the characters, each $C$ with nonzero coefficient must annihilate all these functions. Thus every row and column of $C$ is an affine dependency on its opposite label set. Every nonzero such dependency needs at least $3$ distinct labels. A nonzero $C$ therefore needs at least $9$ cells. At $9$ its support is a complete $3\times 3$ rectangle, the $2$ triples are collinear, and $C_{iy}=c u_i v_y$ there for a single $c\in\mathbb F_p^\times$.
+
+In this last case exactly one physical cell lies over each of the $9$ positions and all coefficients are nonzero. Each triple of cells with the same outer row label must be in a single physical row. Splitting $3$ cells between $2$ or more rows would leave a singleton, contrary to the zero sum at that vertex. The same holds for columns. There are $n^3m^3=N^3$ choices of the $3$ inner row and $3$ outer column labels. Each has Fourier phase one because the weighted sums of the $2$ triples vanish. Every such choice occurs once for the specified $C$. Summing over $c\ne0$ gives $p-1$ when the displayed test holds and $-1$ otherwise. The prefactor $p^{-9}$ now proves the difference formula.
+
+For equality, every triple pair must pass. On a fixed line the dependencies on triples span the full space of affine dependencies, as one sees by fixing $2$ points and adjoining each remaining point in turn. The spanning argument of Theorem~\ref{affinematch} finishes the proof.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}\label{ternary}
+For every level-$3$ table on elementary abelian $3$-groups, both defects are determined by $N$ and $M_9$. More generally, for every odd prime $p$ and any table whose reduced polynomial has total degree at most $4$, the rational defect is given by
+$$M_9(q)-M_9(0)=\frac{N^3(p-2)^2}{36p^7}\left[d_{\mathbb Q}(q)-N-\frac{(N-1)N}{p}\right].$$
+The same identity holds for an arbitrary reduced polynomial when $p=3$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+At $p=3$ each triple is a whole affine line with equal dependency coefficients. For each pair of lines the $4$ mixed shifts parallel to their directions have $3$ cycles each in their product. On one such cycle the exponent sum is twice the sum on the cycle minus the sums on the other $2$ parallel cycles, hence minus the total on the line product modulo $3$. Consequently $d=B_0+12C_3(q)$. Also $d_{\mathbb Q}=d$ since the $2$ conjugate systems already occur among the ordered row equations. The claimed identity follows by comparison with $q=0$.
+
+At general $p$ in the total degree $4$ case we may retain only bidegree $(2,2)$. For triples along directions $r,t$ the weighted test is a nonzero multiple of $q(r,t)$, since affine terms disappear in each variable and the quadratic term survives by the Vandermonde determinant on $3$ distinct points. If $Z$ counts all pairs of directions with $q(r,t)=0$, including the axes, we get
+$$C_3(q)=\frac{N}{p^2}\binom p3^2\frac{Z-m-n+1}{(p-1)^2}.$$
+Indeed each pair of $1$-dimensional subspaces has $N/p^2$ pairs of cosets. Substitute the rational formula of Section 5. The undeformed quantities in this comparison depend only on $N,p$, since the undeformed matrix is the Fourier matrix of an elementary abelian group of order $N$.
+\end{proof}
+
+The threshold at $3$ is sharp for a stronger reason. At higher primes the $9$th moment can even miss a jump between the $2$ extreme ordinary defects.
+
+\begin{samepage}
+\begin{theorem}\label{extremefailure}
+For every prime $p\ge5$ and every pair of nonzero vector spaces $G,H$ over $\mathbb F_p$, there are level-$p$ tables with the same first $9$ moments whose ordinary defects differ by
+$$\frac{N^2(p-1)^2}{p^3}.$$
+For $G=H=\mathbb F_p$ the corresponding defects are
+$$d_{\max}=p^3+p^2-p,\qquad d_{\min}=3p^2-2p,$$
+the upper and lower bounds of Section 2.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Choose nonzero linear forms $u$ on $G$ and $v$ on $H$. For $a=-1,2$ use
+$$q_a(i,y)=u(i)^2 h_a(v(y)),\qquad h_a(z)=\mathbf{1}_{z=0}+a\mathbf{1}_{z=1}.$$
+On a pair of lines the weighted triple test is automatic if either form is constant on its line. Otherwise the forms give affine coordinates. The test on the first triple never vanishes on the quadratic, so we count triples where $h_a$ agrees with an affine function. There are $\binom{p-2}3$ triples avoiding $0,1$. A triple meeting exactly one of these $2$ points fails. Among triples containing both, the third point must be the unique zero of $1+(a-1)z$, distinct from $0,1$ for either $a$. The $2$ counts therefore agree.
+
+The coefficient of $z^{p-1}$ in $h_a$ is $-(1+a)$ by writing the indicator at $c$ as $1-(z-c)^{p-1}$. Thus $q_{-1}$ has total degree at most $p$ and maximal defect. For $q_2$ the exponent sum on a mixed cycle with step $(-r,t)$ is $-6u(r)^2v(t)^{p-1}$. Indeed the leading terms in the $2$ successive differences as functions of the step index $j$ are $-2u(r)^2j$ and $3(p-1)v(t)^{p-1}j^{p-2}$. Summation negates the coefficient of $j^{p-1}$. Every shift with both projected directions nonzero therefore loses all $N/p$ cycles. There are $N(p-1)^2/p^2$ such shifts. In dimension $1$ these are all the mixed shifts.
+\end{proof}
+
+At $p=5$ we thus obtain defects $145$ and $65$ with the same first $9$ moments. Even symmetry of the table does not guarantee recovery of either defect at this level.
+
+\begin{samepage}
+\begin{proposition}\label{ninefailure}
+For $G=H=\mathbb F_5$ the $2$ symmetric tables with exponents
+$$q_1(x,y)=x^2y^4+x^4y^2+x^4y^4,\qquad q_2(x,y)=x^3y^4+x^4y^3$$
+have equal first $9$ moments. Their respective pairs $(d,d_{\mathbb Q})$ are $(89,65)$ and $(97,69)$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Here are explicit small finite sums, reproduced by \texttt{witness.py}. For each of the $10$ triples $a<b<c$ use coefficients $(b-c,c-a,a-b)$. For each table exactly $24$ of the $100$ pairs of triples give zero. To compute the mixed contributions, take $1\le r,t\le4$ and $0\le c\le4$. Set $B(x,y)=q(-rx,c+ty)$ and $D(x,y)=B(x,x)+B(y,y)-B(x,y)-B(y,x)$. Put $g(0)=0$ and $g(x+1)=g(x)+D(x,x+1)$ up to $x=4$, with the inputs of $D$ taken modulo $5$. Count the cases $g(5)=0$, then retain those satisfying $D(x,y)=(y-x)(g(y)-g(x))$ for $0\le x<y<5$. The $2$ counts summed over $t,c$ for $r=1,2,3,4$ are $(4,0),(8,0),(8,0),(4,0)$ in the first example and $(8,1)$ in each of the $4$ cases in the second. Theorem~\ref{cyclecount} and the proof of Theorem~\ref{affinematch} give the asserted defects on adding the $65$ axis cycles. Theorem~\ref{ninthmoment} gives the equality of moments.
+\end{proof}
+
+\subsection*{The order 9 comparison}
+We return to order $9$, where the full distribution can be computed by direct counting. For $G=H=\mathbb Z_3$ let $w=e^{2\pi i/3}$ and take only tables with entries among the cube roots of unity.
+
+\begin{samepage}
+\begin{proposition}
+In this class the defect is determined by the law of the number of ones. It is already determined by the $9$th binomial moment. All binomial moments of orders less than $9$ are the same throughout the class.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+Dephasing the table uses only cube roots and preserves the law and defect. A dephased exponent table over $\mathbb Z_3$ is uniquely of the form
+$$q(i,b)=aib+c i^2 b+e i b^2+h i^2 b^2.$$
+Indeed $i,i^2$ form a basis for the functions vanishing at zero, and similarly for $b$. There is just one triple in each factor and we can take all the coefficients equal to $1$. Thus the test in Theorem~\ref{ninthmoment} reduces to
+$$\sum_{i,b\in\mathbb Z_3}q(i,b)=4h=h.$$
+Hence $C_3(q)$ is $1$ for $h=0$ and $0$ otherwise. By Theorem~\ref{ninthmoment} the moments below order $9$ agree and for $h\ne0$ we have
+$$M_9(0)-M_9(q)=\frac{9^3}{3^8}=\frac{1}{9}.$$
+By Corollary~\ref{ternary} the corresponding defects are $33$ and $21$ respectively.
+\end{proof}
+
+We can also see what happens to the whole distribution. With row $(i,u)$ and column $(j,b)$ the exponent is $ij+u b+q(i,b)$. Permuting $u$ for fixed $i$ and $j$ for fixed $b$ removes the terms $aib+c i^2 b+e i b^2$. Negating $j,u$ and conjugating interchanges the $2$ nonzero choices of $h$. Thus there are exactly $2$ laws.
+
+For each of $h=0,1$ form the $9\times9$ exponent matrix $A_{xy}=ij+u b+h i^2 b^2$. Fix the first column multiplier at one, absorbing its common phase into the row multipliers. For each of the $3^8$ remaining choices of column exponents $v$ put
+$$n_x(l)=|\{y:A_{xy}+v_y=l\ (3)\}|,\qquad l=0,1,2.$$
+The polynomial counting the choices of all multipliers by their number of ones is
+$$P_h(t)=\sum_{v:v_0=0}\prod_x\left(t^{n_x(0)}+t^{n_x(1)}+t^{n_x(2)}\right).$$
+Indeed the $3$ terms correspond to the $3$ row multipliers, which are independent. There are $3^{17}$ choices in all. The program \texttt{order9.py} evaluates the polynomial at $t=3^{18}$, where the digits in that base are precisely the coefficients, since their sum is smaller than the base.
+
+As a check, writing $T_h=\sum_{j=0}^{81}\binom j9 [t^j]P_h(t)$, we get
+$$T_0=1671269202980496,\qquad T_1=1671269188631589.$$
+The difference divided by $3^{17}$ is indeed $1/9$. The lower endpoints are $9,12$ respectively and the upper endpoint is $45$ in both cases. In particular, even though no moment up to order $8$ distinguishes the $2$ examples, the minimum does.
+
+\section{The 816 laws at order 25}
+
+How can we compare the laws in order $25$ without enumerating the $5^{50}$ choices of row and column multipliers for each table? We calculate the moments first as functions of the entries of the exponent table. The calculation separates into averages over the random row phases and averages over the random column phases.
+
+For the calculation take $G,H$ over $\mathbb F_p$, $N=|G||H|$ and $\chi(x)=e^{2\pi i x/p}$. At level $p$ each entry is $1$ with probability $1/p$, so $Y=pL-N^2$ has mean zero. For independent uniform exponents $R_{ia},S_{jy}$ put
+$$A_i(\lambda,y)=\sum_a\chi(\lambda(R_{ia}+\langle a,y\rangle)),\qquad B_y(\lambda,i)=\sum_j\chi(\lambda(S_{jy}+\langle i,j\rangle)).$$
+Expanding the zero indicators gives
+$$Y=\sum_{i,y}\sum_{\lambda\ne0}\chi(\lambda q(i,y)) A_i(\lambda,y)B_y(\lambda,i),$$
+since the terms with $\lambda=0$ cancel the $N^2$ in the definition of $Y$.
+
+For example, averaging a product of factors $\chi(\lambda_l R)$ over a single uniform $R$ gives $1$ if the coefficients sum to zero and $0$ otherwise. In a power of $Y$, several factors can contain the very same random variable. The recursion below lets us group them before carrying out the sums over Fourier indices.
+
+For a nonempty list of nonzero coefficients $(\lambda_l)_{l\in I}$ define the joint cumulant by the triangular recursion
+$$\mathbf{1}_{\sum_{l\in I}\lambda_l=0}=\sum_{\pi}\prod_{D\in\pi}\kappa(D),$$
+where $\pi$ runs over set partitions of $I$. In particular $\kappa(I)=0$ for nonzero total coefficient, by induction. For a list $(\lambda_l,y_l)_{l\in I}$ put
+$$T_H(I)=\sum_{\pi}|H|^{|\pi|}\prod_{D\in\pi}
+\left(\kappa(D)\mathbf{1}_{\sum_{l\in D}\lambda_l y_l=0}\right),$$
+and use $T_G$ for the analogous expression with labels in $G$. Both empty values are one.
+
+\begin{samepage}
+\begin{proposition}\label{cum}
+The coefficient of $\chi(\sum_{i,y} C_{iy}q(i,y))$ in $E(Y^k)$ equals
+$$\sum_{m}\frac{k!}{\prod_{i,y,\lambda}m_{iy\lambda}!}
+\prod_i T_H(I_i)\prod_y T_G(J_y).$$
+The multiplicities $m_{iy\lambda}\ge0$ sum to $k$, with $\sum_{\lambda\ne0}\lambda m_{iy\lambda}=C_{iy}$ in the field. The row list $I_i$ contains $m_{iy\lambda}$ copies of $(\lambda,y)$ and the column list $J_y$ has as many copies of $(\lambda,i)$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Expand by the multinomial formula. The random vectors at different vertices are independent. To average a product at one row, first assign a label $a$ to each occurrence. For each set of occurrences with the same label use the recursion for the expectation. Reversing the summations leaves a partition into blocks, each carrying one independently chosen label, even if different blocks get the same label. The character sum over that label gives $|H|$ times the displayed vector test. This proves the row factor. The column calculation is identical.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}\label{exact25}
+For $G=H=\mathbb F_5$ and phase tables of level $5$ the following initial segments of the binomial moments suffice, with sharp last orders.
+\begin{enumerate}
+\item Through degree $13$ they determine the rational defect.
+\item Through degree $15$ they determine the ordinary defect.
+\item Through degree $16$ they determine the orbit under addition of functions affine in either variable, independent affine changes of the $2$ labels, transposition and nonzero scalar multiplication of exponents.
+\end{enumerate}
+Thus equality of full laws is equivalent to membership in the same orbit under these operations.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+We give an exhaustive finite proof using integer arithmetic in \texttt{law25.py}. The operations preserve the distribution. For affine substitutions the linear parts are absorbed into the dual Fourier labels, and translations give row and column factors. For scalar multiplication use the same permutation of roots on all entries and independent multipliers, then rescale the $2$ dual Fourier labels. Transposition exchanges the factors. These operations preserve both defects, using the cycle and alternating tests for nonzero scalar multiples.
+
+After removal of affine terms in either variable write
+$$q(x,y)=\sum_{i,j=0}^2 a_{ij}x^{i+2}y^{j+2}.$$
+In the dual space the frequencies are exactly $C(x,y)=\sum_{i,j=0}^2 b_{ij}x^iy^j$. Indeed degrees zero through $2$ annihilate affine functions by summing powers, and dimensions agree. The pairing is $\sum_{i,j}a_{ij}b_{2-i,2-j}$. Use the identifier $\sum_{i,j}5^{3i+j}a_{ij}$ or its analogue with $b$. In each space iterate through the $5^9$ identifiers. At each first unmarked identifier mark all images by the $20^2$ pairs of affine permutations, both orientations and $4$ nonzero scalars. Recover reduced coefficients by the pairing. This gives $816$ orbits in each space.
+
+Ordinary moments of $Y$ through degree $k$ and binomial moments of $L$ through degree $k$ determine one another by a triangular transformation. A frequency with $w$ nonzero cells first becomes possible at degree $w$. The numbers of nonconstant dual orbits for $w=9,12,13,14,15,16$ are respectively $1,4,3,3,11,30$, with no others through $16$. The coefficient is constant on a dual orbit by invariance. For such an orbit $O$ its character sum at $q$ is
+$$\frac{5|\{C\in O:\langle C,q\rangle=0\}|-|O|}{4}$$
+by grouping the nonzero scalar multiples. The constant frequency can always be omitted. For the unique orbit of weight $9$ we keep just its character sum at degree $9$, since the leading coefficient is nonzero by Theorem~\ref{ninthmoment}. Its contributions to all later degrees cancel between any $2$ tables tied at degree $9$.
+
+For each other retained orbit apply Proposition~\ref{cum} to one representative. At each nonzero cell start with the singleton list $C_{iy}$, and elsewhere with the empty list. Visit positions in increasing order and replace any subset of lists by longer nondecreasing lists of nonzero residues with the same sum modulo $5$. The total excess length is at most $16-w\le4$, so lists of length at most $5$ suffice. Multiply each coefficient by its orbit character sum and add over the orbits. Group the $816$ representatives by equality of the successive lists. Compute ordinary defects by the cycle test and rational defects by Theorem~\ref{affinematch}.
+
+\begin{samepage}
+At stage $k$ put $2$ tables in the same class if their first $k$ moments agree. In the last $2$ columns we count the classes in which the indicated defect still takes more than one value. A zero in either column means that this defect can already be read off from the first $k$ moments.
+$$\begin{array}{|c|r|rr|}\hline
+k&\text{classes}& d& d_{\mathbb Q}\\ \hline
+ 9&34&28&5\\
+ 12&485&117&1\\
+ 13&764&15&0\\
+ 14&784&11&0\\
+ 15&813&0&0\\
+ 16&816&0&0\\ \hline
+\end{array}$$
+Identifiers $130,391287$ agree through degree $12$ but have rational defects $69,65$. Identifiers $626,652$ agree through degree $14$ with ordinary defects $65,85$. The only pairs of different orbit representatives still tied at degree $15$ are $(391449,391468)$, $(406913,406982)$ and $(422557,422691)$. This proves all assertions.
+\end{samepage}
+\end{proof}
+
+How often does the rational defect increase? Giving each of the $816$ representatives its orbit size as weight, the same program \texttt{law25.py} gives the following counts on the $5^9$ reduced tables.
+$$\begin{array}{|c|rrrr|}\hline
+d_{\mathbb Q}&65&69&73&145\\ \hline
+\text{Number of tables}&1950844&2080&200&1\\ \hline
+\end{array}$$
+Thus the rational defect exceeds $65$ on just $2281$ tables. Only the zero table in the quotient gives $145$.
+
+The optional program \texttt{spectral.cu} checks the transform and defect counts on all $5^9$ inputs from the same $52$ coefficient rows. It uses the primitive $5$th root $21009$ modulo $65521$, $9$ radix-$5$ transforms and a separate defect kernel. Reduction gives exactly the displayed counts. The integer calculation above establishes the ties as well as the separations.
+
+\subsection*{Which matrices do the moments distinguish?}
+
+A projective row of a $5$th-root matrix is the row of exponents considered modulo constant vectors. A projective row translation is a vector in this quotient whose addition preserves the set of projective rows. We define column translations in the same way. In the following statement both translations are required.
+
+\begin{samepage}
+\begin{corollary}\label{twosided}
+Among $5$th-root Hadamard matrices of order $25$ admitting a nonzero projective row translation and a nonzero projective column translation, the following are equivalent.
+\begin{enumerate}
+\item The first $16$ binomial moments of the number of ones agree under uniform $5$th-root rephasing.
+\item The laws agree.
+\item The $2$ matrices are equivalent by row and column permutations and rephasings, allowing also transposition and Galois conjugation.
+\end{enumerate}
+There are exactly $816$ laws in this class. The sharp thresholds for the rational defect, the ordinary defect and the law are $13,15,16$ respectively.
+\end{corollary}
+\end{samepage}
+
+\begin{proof}
+By the normal form of Blackthorn \cite{bb25}, the $2$ translations characterize the matrices equivalent to the block matrices of Theorem~\ref{blockgap} with $p=5$ and all $\pi_k=\mathrm{id}$. These are precisely our products after interchanging the $2$ column indices. The table operations of Theorem~\ref{exact25} give the equivalences in the third assertion. Conversely, row and column phases between $5$th-root representatives can be taken among $5$th roots by fixing one row phase to one. They preserve the law, as do the permutations, transposition and Galois conjugation. This proves the equivalences. The witnesses of Theorem~\ref{exact25} already lie in this class.
+\end{proof}
+
+Here is an independent way to see the count. Modulo the removable terms the space of tables is the tensor square of the functions on $\mathbb F_5$ modulo affine functions. In each factor take the basis $x^2,x^3,x^4$. For an affine substitution $x\to ax+b$ its matrix has entries $\binom ji a^i b^{j-i}$ for $2\le i\le j\le4$ and zero otherwise. Form the tensor products of $2$ such matrices. We can also interchange the factors and multiply by a nonzero scalar. For each resulting operator $T$ the number of fixed tables is $5^{9-\operatorname{rank}(T-I)}$. Averaging these counts gives the following table, computed in \texttt{burnside.py}.
+$$\begin{array}{|l|r|r|r|}\hline
+\text{Operations}&\text{Order}&\text{Fixed point sum}&\text{Orbits}\\
+\hline
+\text{Affine changes}&400&2214400&5536\\
+\text{Also transpose}&800&2542400&3178\\
+\text{Also Galois, without transpose}&1600&2265600&1416\\
+\text{Both extra operations}&3200&2611200&816\\ \hline
+\end{array}$$
+Thus the $5536$ ordinary classes with translations on both sides in \cite{bb25} give the $816$ laws above. The larger enumeration of $562546$ classes in that paper requires a translation on at least one side. All these equivalences concern individual matrices. Applying separate row and column operations to the members of a family can destroy commutation.
+
+\section{Quadratic forms and exceptional values}
+
+There is an intermediate case between the general comparison at degree $9$ and the enumeration at order $25$. It includes the $2$ extreme examples of Theorem~\ref{extremefailure}. We keep $G,H$ fixed and nonzero, over $\mathbb F_p$ with $p\ge5$. We use $Y$ and the local factors of Proposition~\ref{cum}. In this argument $Q$ still denotes the phase table. Write $P$ for a quadratic form on $G$.
+
+Suppose that, up to the affine terms removed in Section 6, the exponent table has the form
+$$q(i,y)=P(i)h_a(v(y)),\qquad h_a(z)=\mathbf{1}_{z=0}+a\mathbf{1}_{z=1},$$
+where $v$ is a nonzero linear form on $H$ and $a\in\mathbb F_p$ is nonzero. Sort the columns according to $v(y)$. The columns over $0$ are copies of $P$, those over $1$ are copies of $aP$, and all the remaining columns vanish. In the actual phase table these last columns consist of ones.
+
+How many moments do we need to recover the defects when $P,v,a$ are unknown? We first identify the information supplied by the initial $11$ moments. Call a pair of affine lines active if $P$ does not vanish on the direction of the first and $v$ does not vanish on the direction of the second. Write $A$ for the number of active pairs. On the second line of an active pair use the coordinate $z=v(y)$. Call a triple of distinct field elements bad if $h_a$ does not agree with an affine function on it. For such a triple let $b=(b_1,b_2,b_3)$ be a nonzero affine dependency. Assign the triple weight
+$$w(b)=\begin{cases}
+96&\text{if 2 entries of }b\text{ coincide},\\
+72&\text{if multiplication by a nontrivial cube root permutes the entries},\\
+0&\text{otherwise}.
+\end{cases}$$
+These alternatives depend only on the unordered triple. The first means that the points are in arithmetic progression.
+
+\begin{samepage}
+\begin{lemma}\label{splitcount}
+Write $D$ for the number of bad triples in $\mathbb F_p$ and $W$ for the sum of their weights. The initial moments through $11$ determine $AD$ and $AW$, and conversely.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+For a nonzero frequency through degree $11$ each occupied row and column needs at least $3$ entries. Thus there are exactly $3$ rows and $3$ columns, both triples collinear, with frequency a scalar times $u_i b_j$ for their $2$ affine dependencies. The character sum over nonzero scalars differs from its value at the zero table by $-p$ precisely on active pairs with bad second triple. This gives $AD$ at degree $9$ by Theorem~\ref{ninthmoment}. Use ordinary moments of $Y$, which give an invertible triangular change of moments.
+
+Average the coefficient over first triples by summing over $u=(1,s,-1-s)$, $s\ne0,-1$. Each such dependency occurs equally often for ordered triples on a fixed line, by choosing the first $2$ points freely. The scalar is immaterial. At a site where a coefficient is replaced by $2$, use the ordered split in proportions $r,1-r$ with $r$ in $T=\mathbb F_p-\{0,1\}$. Divide by $2$ for each such split. For a dependency $b$ put
+$$a_j(r)=\sum_{l\ne j}\mathbf{1}_{r b_j=-b_l},\qquad A_j(r)=1-a_j(r).$$
+Use $B_i(r)$ for the same last expression formed with $u$. Divide out the common local size factors $|H|$ per row and $|G|$ per column. By the cumulant recursion the factor for $4$ occurrences is one minus the number of pairings into opposite pairs. A separate balanced pair of labels would require equal labels and opposite coefficients, impossible for a split with nonzero total. Thus the affected factors are $A_j(r),B_i(r)$. Since $\sum_s B_i(r)=p-4$ and $\sum_r A_j(r)=p-4$, degree $10$ adds no distinction.
+
+For $5$ occurrences the cumulant is one minus the number of opposite pairs. In the local factor each such pair at a common label adds back the size of the local group, by the partition into a pair and a triple. $2$ contributions at degree $11$ are independent of $b$ after the indicated summation. We give the details to account for repetitions.
+\begin{enumerate}
+\item A new site outside the rectangle can only have $2$ opposite coefficients. At most one endpoint meets the rectangle. At such an endpoint the sum over the first coefficient of the pair counts matches with each of $3$ old entries equally. The other endpoint gives a constant local factor.
+\item At one old site split into $3$ nonzero proportions with sum one and divide by $3!$. The row factor is one plus $(|H|-1)$ times the number of proportions equal to $1$, minus the sum of $a_j$ on the proportions, extending $a_j(1)=0$. The column factor summed over $s$ is $(p-2)(1+(|G|-1)e)-2(3-e)$, affine in the number $e$ of proportions equal to $1$. For fixed first proportion $r\ne0,1$ there are $p-2$ ordered completions and exactly $2$ occurrences of one in total, counted with multiplicity. Both belong to the same completion if $r=-1$. Thus the weighted sum of $a_j$ depends only on $\sum_r a_j(r)=2$.
+\end{enumerate}
+
+It remains to split $2$ distinct old sites. Take the sites unordered and the proportions at each ordered. The common divisor is $4$. Before this division we claim that the sum over $s$ and both proportions equals a constant plus $w(b)$. The $3$ cases follow.
+
+For sites $(i,j),(k,l)$ in different rows and columns the $2$ sums separate. At one site the sum is
+$$\sum_{r\in T}A_j(r)B_i(r)=p-6+2n_{ij},$$
+where $n_{ij}$ counts permutations matching $u$ to $b$ up to scalar and sending $i$ to $j$. Indeed matching one of the other entries after division by the distinguished entry forces the last match. Across $s$ there are $6$ matching permutations in total, each prescribing a unique $s$. Hence the constant and linear terms of the product give constants. For the product of the $2$ $n$'s choose an ordered pair of matches at the same $s$. For a fixed first match the second differs by a permutation stabilizing $b$ up to scalar. The number of ordered distinct source positions having different images under their respective matches is $6$ for the identity, $4$ for a transposition and $3$ for a $3$-cycle. The identity gives a constant. The extra contributions, including the factor $4$ and division by $2$ for unordered sites, are $48$ for a repeated entry and $72$ for a $3$-cycle symmetry, since in the latter case both $3$-cycles occur.
+
+For $2$ sites in one row and columns $j,l$, put $\Delta=\mathbf{1}_{r=t}+\mathbf{1}_{r=1-t}$ for the $2$ proportions. Summing the $2$ column factors over $s$ gives $p-6+2\Delta$, since the $2$ exceptional ratios for $u$ at $i$ run through the pairs $z,1-z$ as $z$ runs through $T$. The row factor $F(r,t)$ is one minus the number of opposite pairs among
+$$r b_j,(1-r)b_j,t b_l,(1-t)b_l,-b_j-b_l.$$
+Its sum over $r,t$ is constant. Each of $4$ matches with the last entry occurs $p-2$ times and each of $4$ cross matches occurs $p-3$ times. In $\sum_r F(r,r)$ the $4$ matches with the last entry occur once each. $2$ cross matches are impossible, and the other $2$ occur once each unless $b_j=b_l$, in which case neither occurs. Since $F(r,t)=F(r,1-t)$, the extra term is $8$ for an equal pair, or $24$ over the $3$ rows.
+
+For $2$ sites in one column, summing the $5$-entry factor over $s$ gives $p-10+2\Delta$. Indeed the ratio of the $2$ split entries before splitting runs through all nonzero values except $-1$. Each match with the last entry excludes one ratio, counted with multiplicity, and the $4$ cross matches exclude $4-2\Delta$ ratios. Multiply by $A_j(r)A_j(t)$ and sum. The constant part gives a constant, while the other part gives $4\sum_r A_j(r)^2$. This last sum of squares is $p-4$, increased by $2$ when the $2$ ratios coincide. This adds $24$ over the $3$ choices of rows in the repeated-entry case.
+
+Combining gives precisely $96$ or $72$ above the common term. All discarded factors, including the multinomial factor and the number of ordered first triples for each $s$, are fixed and nonzero. Hence after degree $9$ the only new statistic through $11$ is $AW$.
+\end{proof}
+
+We can now pass from the $2$ counts $AD,AW$ to the defects. The point is that the rational defect only requires the number of active pairs, whereas the ordinary defect also depends on whether $h_a(0)+h_a(1)=0$.
+
+\begin{samepage}
+\begin{theorem}\label{twospikes}
+Let $G,H$ be nonzero vector spaces over $\mathbb F_p$ with $p\ge5$. Suppose that, up to the affine terms of Section 6, the exponent table is
+$$q(i,y)=P(i)\left(\mathbf{1}_{v(y)=0}+a\mathbf{1}_{v(y)=1}\right),$$
+where $P$ is a quadratic form on $G$, $v$ a nonzero linear form on $H$ and $a\ne0$. For fixed $G,H$ and unknown $P,v,a$, the first $11$ binomial moments determine the rational defect. The first $12$ determine both defects, and $12$ is sharp for the ordinary defect.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Put $m=|G|,n=|H|$ and $d_{\max}=N+(N-1)N/p$. On each active pair of lines there are $p(p-1)^2$ mixed cycles with their generators. The rank-one bilinear form of Theorem~\ref{affinematch} on the $2$ dependency spaces is nonzero there and cannot be alternating after a bijection, since an alternating form has even rank. On all other pairs it vanishes. For ordinary survival the exponent computation of Theorem~\ref{extremefailure} gives $-2(1+a)P(r)v(t)^{p-1}$ for direction $(-r,t)$. Thus
+$$d_{\mathbb Q}=d_{\max}-p(p-1)^2 A,\qquad d=d_{\max}-\mathbf{1}_{a\ne-1}p(p-1)^2 A.$$
+We must therefore recover $A$ and, when $A>0$, decide whether $a=-1$.
+
+The triples meeting $\{0,1\}$ number $(p-2)^2$. They are all bad except that for $a\ne1$ we remove the triple $\{0,1,1/(1-a)\}$. The mean weight over the triples meeting this pair is the same as over all triples, by double transitivity of affine changes and inclusion and exclusion. This mean is
+$$\frac{288+144\mathbf{1}_{3\mid p-1}}{p-2},$$
+by listing the normalized dependencies. For $p\ge7$ it differs from each of $0,72,96$. Thus if $AD>0$, the quotient $AW/(AD)$ detects whether a triple was removed and its weight. This gives $A$. For $p=5$ we can recover $A$ from $AD$ alone. Indeed $D$ is $8$ or $9$. Up to a common fixed factor, $A$ is the number of vectors with $P(r)\ne0$. For a nonzero form this number is $(p-1)m/p$ times either one for odd rank or $1\pm p^{-j}$ for rank $2j$. This follows by averaging $\chi(cP(r))$ over $c$, after diagonalizing, since the $1$-variable Gauss sum is multiplied by the quadratic character of $c\ne0$ and its square is $\pm p$. At $5$ $2$ possible counts in ratio $9/8$ would have the same $5$-adic valuation, so the same $j$ in the even case, and would require $(5^j+1)/(5^j-1)=9/8$, impossible. If $AD=0$ both defects are maximal.
+
+The omitted triple is in arithmetic progression precisely for $a=-1,2,1/2$. At $5$ these exhaust the cases with $a\ne1$. The latter $2$ give the same law by interchanging zero and one and scaling. We now distinguish $-1$ from $2$ at degree $12$ for fixed positive $A$, allowing different quadratic forms. Write $T_G$ for the number of triples on lines with nonzero quadratic part. There are $(n/p)^2$ lines on which $v$ is nonconstant, by counting points and directions. Hence $T_G=A\binom p3/(n/p)^2$.
+
+All contributions from support $9$ still agree. Indeed on each active line pair the exceptional triples have the same affine type, and the coefficients are invariant under affine permutations of both spaces and scalar multiplication. After summing over nonzero scalar multiples the test only sees whether the pairing vanishes. The only other possible nonzero supports are full rectangles of sizes $3\times 4$ or $4\times 3$, and $4\times 4$ with a matching removed. Indeed at most $4$ rows and columns can occur, each of degree at least $3$. With just $3$ rows every occupied column is full. At weight $12$ each occupied site occurs once.
+
+Consider the missing matching first. Both quadruples are collinear because all their triples are collinear. Use coordinates $x_i,y_i$ on the $2$ lines with missing diagonal, and assume the pair active. Set $u_i=1/\prod_{l\ne i}(x_i-x_l)$. By interpolation the columns have entries
+$$C_{ij}=u_i(x_i-x_j)b_j,\qquad b_j\ne0.$$
+The pairing with the quadratic in the first coordinate gives $b_j$ times its leading coefficient. The row conditions are
+$$\sum b_j=\sum b_j y_j=\sum b_j x_j=\sum b_j x_j y_j=0.$$
+For each full dependency $b$ of the $y$'s there are $p(p-1)$ choices of the ordered $x$'s. The last $2$ equations give a plane containing the constants. Every nonconstant solution has distinct entries, since subtracting a repeated coordinate would give a nonzero dependency on at most $2$ $y$'s. The local factors are constant, with $3$ entries per vertex. The number of full dependencies also annihilating $h_a$ agrees in total for both tables. Indeed include zero entries first and use inclusion and exclusion. On each subset of size at least $3$ the rank of the $3$ lists $1,y,h_a(y)$ depends only on affineness there. The affine triples are equinumerous and the affine quadruples are exactly those avoiding both special points. This proves equality for this support, including the harmless common multiplicity from ordering.
+
+For a $3\times 4$ rectangle the column dependencies force the frequency to be $u_i b_j$ for a fixed dependency of the first triple and a full dependency $b$ of the second quadruple. At a vertex of degree $4$ no balanced pair is possible with distinct labels. Its normalized local factor is therefore
+$$\kappa(b)=1-|\{\text{pairings of the 4 entries into opposite pairs}\}|.$$
+It belongs to $\{0,1,-1\}$, so the product of $3$ copies is itself. After removing $12!$ the common size factor is $n^3m^4$. For a triple counted by $T_G$ the test on the quadruple is $\sum b_j h_a(v(y_j))=0$. For other triples it is automatic.
+
+Compare the weighted numbers passing, in the order $-1$ minus $2$. Quadruples projecting to at most $3$ different points give identical totals. With at most $2$ points the test is automatic. With $3$, the only distinction is whether the projected triple is affine for $h_a$, since otherwise the sums of coefficients on each projected point must vanish. The exceptional triples are in the same affine orbit and affine permutations of the projected coordinate lift to $H$.
+
+With $4$ distinct projections, each ordered choice satisfying the projected dependency lifts in $(n/p)^3$ ways by solving for one label. Quadruples missing one or both special points give the same test. Order the others as $0,1,c,d$ and normalize $b_1=1$. Thus $b_2=-1/a$ and the last $2$ coefficients are uniquely determined. The unweighted counts agree by the preceding inclusion and exclusion, or by excluding $c,d$ equal to the third point of the exceptional triple. The first $2$ coefficients cannot be opposite. Pairing the first with the third and the second with the fourth gives $d=1+ac$. Among $c\ne0,1$ one must exclude $1/(1-a)$ and $-1/a$, the latter already excluded exactly for $a=-1$. The other pairing interchanges $c,d$. Thus the difference of weighted counts is $-2$ before division by $2$ for ordering $c,d$. Restoring nonzero scalar multiples, the difference per triple is $-(p-1)(n/p)^3$.
+
+Finally the $4\times 3$ rectangles can contribute a difference if the quadratic form changes. Their size factor is $n^4m^3$. Only the $(n/p)^2 D$ bad second triples matter, each giving the same difference in the weighted number passing for the first quadruple. That difference belongs to $(p-1)\mathbb Z$ by scaling. For either rectangle shape passing rather than failing has the same character-sum multiplier $p/(p-1)$ when all scalars are counted. Cancellation would therefore require
+$$\frac{mT_G}{pD}\in\mathbb Z.$$
+In even rank the vector count above determines rank and type, so the forms are equivalent by the classification of quadratic forms over finite fields and this last contribution agrees. In odd rank $T_G=(m/p)^2\binom p3$ and $D=(p-1)(p-3)$. The required integer would be
+$$\frac{m^3(p-2)}{6p^2(p-3)},$$
+impossible by parity. This finishes the separation. For sharpness take the same nonzero form and compare $-1$ and $2$. Lemma~\ref{splitcount} gives identical moments through $11$ but the ordinary defects differ.
+\end{proof}
+
+The programs \texttt{splits.py} and \texttt{splits.cu} check the $3$ $2$-site contributions and the $4$-column comparison in the proof. The argument itself uses no enumeration.
+
+\begin{samepage}
+\begin{corollary}\label{sevenrank}
+In Theorem~\ref{twospikes} the sharp last order for the rational defect is $9$, except when $p=7$ and $\dim G\ge4$, when it is $11$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+The $2$ possible values of $D$ are $(p-2)^2$ and $(p-2)^2-1$, both prime to $p$. Equal positive products $AD$ with different $A$ therefore force the same even rank $2j$ on the $2$ sides, by the valuation argument above. Comparing ratios gives
+$$p^j=2(p-2)^2-1.$$
+Reduction modulo $p$ forces $p=7$, and then $j=2$. Conversely in rank $4$ both types occur, by changing one diagonal coefficient by a nonsquare. At $7$ pair the smaller count with $a=1$ and the larger with $a=-1$. The factors $48\cdot25=50\cdot24$ give agreement through degree $10$ by the proof of Lemma~\ref{splitcount}, with distinct rational defects. In the other cases compare a zero and a nonzero form, using Theorem~\ref{ninthmoment}.
+\end{proof}
+
+\subsection*{2 values on an arbitrary subset}
+
+Instead of prescribing $2$ exceptional sites we can allow $2$ values on an arbitrary partition. There is a precise arithmetic test for the $9$th moment to suffice in this class. Keep $G,H$ fixed, $p\ge5$, $v$ nonzero and the quadratic form $P$ unknown.
+
+\begin{samepage}
+\begin{theorem}\label{binarysubset}
+Suppose, up to the removable terms of Section 6, that
+$$q(i,y)=P(i)\mathbf{1}_{v(y)\in S},\qquad S\subset\mathbb F_p.$$
+The $2$ defects coincide. The $9$th moment determines them throughout this class unless $\dim G\ge2$ and there are integers $1\le l<k\le(p-1)/2$ with
+$$(p-1)k(p-k)=(p+1)l(p-l).$$
+In particular it suffices for every $p=3\ (4)$. In the exceptional case there are examples of opposite quadratic types in rank $2$ with different defects and equal moments through $11$. No other ranks can give such an ambiguity.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+An affine change of the $2$ values can be absorbed into $P$ and the removable terms. We may take $k=|S|\le(p-1)/2$ by complementation. If $k=0$ or $P=0$ both defects are maximal. Otherwise the coefficient of degree $p-1$ in the indicator is $-k$, by summing its polynomial over the field. On each active pair of lines every mixed cycle fails. Indeed, in coordinates increasing by one along the cycle, the $2$ first differences of the factors have degrees $1,p-2$ with nonzero leading coefficients. Their product sums to the negative of its leading coefficient. On an inactive pair the restriction has an affine factor, giving both ordinary and rational survival by Theorem~\ref{affinematch} and its proof. Thus either defect is
+$$N+\frac{(N-1)N}{p}-p(p-1)^2 A,$$
+where $A$ counts the active line pairs as before.
+
+A triple of projected values is bad exactly when it meets both parts, since a nonconstant affine function is injective. It follows that $D=k(p-k)(p-2)/2$. By Theorem~\ref{ninthmoment} agreement at $9$ is equivalent to agreement of $Ak(p-k)$, including the zero case. In fact this gives agreement through $11$. The proof of Lemma~\ref{splitcount} up to the determination by $AD,AW$ uses only which triples are bad. For any affine orbit of triples the fraction which are bad is the same. Count incidences with pairs of different colors, using transitivity on distinct pairs and the fact that a bad triple has exactly $2$ such pairs. Hence $W/D$ is independent of $S$.
+
+Suppose now that the defects differ. Since $k(p-k)$ is prime to $p$, the quadratic counts in the proof of Theorem~\ref{twospikes} force the same even rank $2j$ and opposite types. The equality in the statement must then hold with $p$ replaced by $p^j$ in the $2$ outside factors only. For $j\ge2$ this is impossible since
+$$(p^j-1)(k(p-k)-l(p-l))=2l(p-l)<\frac{p^2}{2}.$$
+For $j=1$ reduction modulo $p$ gives $k^2=-l^2$, excluding primes congruent to $3$ modulo $4$. Conversely for every indicated solution both types of binary quadratic form exist, by taking $x_1^2-cx_2^2$ for square and nonsquare $c\ne0$. Assign the smaller active count to $k$. This realizes the claimed ambiguity.
+\end{proof}
+
+For instance $(p,k,l)=(5,2,1),(13,6,4),(29,9,8)$ all give ambiguities. Only initial moments are being compared.
+
+The following result settles the exceptional comparison, including different choices of the $2$ subsets. The issue is that changing the type of the quadratic form affects rectangles in both orientations.
+
+\begin{samepage}
+\begin{theorem}\label{binarytwelve}
+In Theorem~\ref{binarysubset} the sharp last order for either defect is $12$ in the exceptional case and $9$ otherwise.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Only the exceptional case needs an upper bound. Write $c=k(p-k)$ for the first subset and $c'=l(p-l)$ for the second. Write $\Delta$ for first minus second, using a prime for the second value of any quantity as needed. We have
+$$c=(p+1)r,\quad c'=(p-1)r,\quad w=1-\frac1p,\quad w'=1+\frac1p,\quad wc=w'c'.$$
+Here $r$ is an integer since $c,c'$ are even and $p-1,p+1$ have greatest common divisor $2$. Put $T=\binom p3$. The number of first lines on which the quadratic part is nonzero is $(m/p)^2w$, and $D=c(p-2)/2$.
+
+On the field with its $2$ colors let $U$ count nonmonochromatic $4$-sets. Let $Z$ count partitions of $4$-sets into $2$ pairs on which the slopes of the indicator are different. We first show that equality at $12$ requires
+$$0=\Delta\left[w\left(\frac{p(7p-2)}{p-2}U-Z\right)
++\frac{(p^2-1)(p^2-6p+6)}{4p(p-2)}D\right].$$
+We use the support decomposition from the proof of Theorem~\ref{twospikes}.
+
+The contributions on $9$ sites agree even at degree $12$. Indeed on each affine orbit of each triple the active fraction on the first side is proportional to $w$ and the bad fraction on the second to $c$. Scalar summation tests only vanishing. For the remaining supports we divide the weighted counts of failures by
+$$m^4 n^3 \left(\frac mp\right)^2 T \left(\frac np\right)^3 (p-1).$$
+We also omit $12!$ and the common character factor $-p/(p-1)$.
+
+For $3$ rows and $4$ columns consider first $4$ distinct projected points. The number of full dependencies failing the indicator test before weighting, summed over $4$-sets, is
+$$(p-1)(pU-(p-3)D).$$
+On a $4$-set meeting both colors the dependencies have dimension $2$, and the kernel of the test has dimension $1$. Subtract dependencies on bad triples, each occurring on $p-3$ $4$-sets. Weighting by $\kappa$ subtracts $(p-1)Z$, since each pairing into opposites leaves one scalar and tests equality of slopes. Lifting an ordered dependency gives $(n/p)^3$ choices, with the same ordering factor as downstairs. Repeated projected points contribute equally on both sides after multiplication by the first line count. With $3$ projected labels, failure requires a bad triple and a nonzero projected dependency, and the latter count for each equality pattern is invariant under affine relabeling. With fewer labels failure is impossible. Thus the normalized difference is $\Delta[w(pU-Z)]$, since $\Delta(wD)=0$.
+
+For the missing matching the same unweighted $4$-set count applies on each active line pair. After fixing the order on the second quadruple there are $p(p-1)$ ordered first quadruples for each dependency, with one missing matching prescribed by the ordering, as proved above. The factor relative to the previous normalization, apart from $w$, is
+$$\frac{np(p-1)}{T}\cdot\frac{p}{n}=\frac{6p}{p-2}.$$
+Thus this support adds $\Delta[w pU]\,6p/(p-2)$.
+
+For $4$ rows and $3$ columns, take an ordered list $b$ of $4$ nonzero coefficients summing to zero. We need $\sum b_j x_j=0$ in $G$ and $\sum b_j P(x_j)\ne0$. Temporarily allow repeats. There are
+$$m^3\left(1-\frac1p\right)\left(1-\frac1{p^2}\right)$$
+solutions, independently of the $2$ types. To see this, the scalar diagonal form with coefficients $b_j$ on the hyperplane $\sum b_j x_j=0$ has radical the constants. On quotienting them out its dimension is $2$. Tensoring with the rank-$2$ part of $P$ gives rank $4$ and square determinant. The usual quadratic count gives the formula, since the split form in dimension $4$ has nonzero fraction $(1-1/p)(1-1/p^2)$. Equivalently the Gauss factors for the $2$ binary forms give a positive product after tensoring.
+
+The subtractions for repeats have equal totals on the $2$ sides. Indeed on identifying $2$ positions either their coefficients cancel, forcing the remaining positions equal and giving no failures, or $3$ nonzero coefficients remain. In the latter case the $3$ positions are a translate of fixed scalar multiples of one vector, and failure requires the quadratic form nonzero on that vector, by the Vandermonde determinant. The count is proportional to $w$ and is multiplied by the second bad count proportional to $D$. With at most $2$ positions failure is impossible. Finally
+$$\sum_b\kappa(b)=(p-1)(p^2-3p+3)-3(p-1)^2=(p-1)(p^2-6p+6),$$
+by counting the lists and subtracting each pairing. The size factor here is $m^3 n^4(n/p)^2 D/24$ for ordered first quadruples. Multiplying by the unrestricted count and the sum of weights and dividing by our normalization gives exactly the claimed coefficient of $D$.
+
+To rule out cancellation put $n_a=|\{x\in S:x+a\notin S\}|$ for $a\ne0$ and $E=\sum_{a\ne0}\binom{n_a}2$. Then
+$$\frac{12U}{c}=2p^2-9p+11-c,\qquad \frac{2Z}{c}=p^2-4p+5-c-\frac{2E}{c}.$$
+The first equality follows by subtracting the monochromatic $4$-sets. For the second, a split of $3$ and one contributes $3$ failures. A split of $2$ and $2$ contributes $2$ before subtracting equal slopes between mixed pairs. Orienting the mixed pairs from the first color to the second gives exactly $E$ such equalities. In particular $0\le E/c\le(k-1)/2$ since $\sum n_a=c$ and $n_a\le k$.
+
+Divide the necessary equality by $wc$, substitute these counts and use $c-c'=2r$. It becomes
+$$0=\frac{p^2-6p+6}{4}-\frac{7p^2-8p+12}{6(p-2)}r+\Delta\left(\frac Ec\right).$$
+Put $u=p-2$ and $j=14r-3u$. Thus
+$$j=-6-\frac6u-\frac{40r}u-\frac{48r}{u^2}+\frac{12}u\Delta\left(\frac Ec\right).$$
+Here $u\ge3$, $0<r<p/4$ and the last term has absolute value less than $3$, so $-35<j<-3$. Multiplying by $u r(p^2-1)$ gives $u\mid144r^2$, hence $u\mid9r^2$ since $u$ is odd. In particular $u\mid9j^2$.
+
+For clarity the entire short divisor check is as follows. For odd $j$ from $-33$ to $-5$ list the positive divisors $u\ge3$ of $9j^2$ congruent to $3$ modulo $4$. Keep $r=(3u+j)/14$ integral with $0<4r<u+2$ and $u\mid9r^2$. The resulting triples $(j,u,r)$ are
+$$(-25,1875,400),\qquad(-15,75,15),\qquad(-11,363,77).$$
+In none is $(u+2)^2-4(u+3)r$ a square, whereas it must equal $(p-2k)^2$. This contradiction proves the theorem. Sharpness follows from Theorems~\ref{binarysubset} and \ref{ninthmoment}, comparing also the zero table with a nontrivial one.
+\end{proof}
+
+The program \texttt{subsets.py} reproduces the divisor check and compares the $2$ ordered rectangle counts at the smallest exceptional prime directly with the formulas.
+
+\section{Reconstruction by translation}
+
+There is an exact connection between translation cycles and moments for arbitrary tables if we can vary the table additively. It also gives an obstruction to low degree formulas at a single table. Keep $p\ge5$ and $G,H$ nonzero as above. We now use the uniform measure on all exponent tables $q$, independently of the rephasing measure defining $M_k(q)$. Write $\langle C,q\rangle=\sum C_{iy}q(i,y)$ over $\mathbb F_p$. The characters $\chi(\langle C,q\rangle)$ form an orthonormal basis, by summation in each entry. For a function $f$ of $q$ put $f^\circ=f-E_q(f)$.
+
+In concrete terms, imagine that we know the function $h\to M_k(q+h)$ for one fixed $k$. Taking its Fourier coefficient at a table $C$ gives
+$$E_h\left[M_k(q+h)\overline{\chi(\langle C,h\rangle)}\right]=\chi(\langle C,q\rangle)E_h\left[M_k(h)\overline{\chi(\langle C,h\rangle)}\right]$$
+by a change of variable. Thus we can recover a character at $q$ whenever the corresponding coefficient of the moment is nonzero. We need only the characters which occur in the cycle count.
+
+Take affine lines $U,V$ in $G,H$ respectively, an affine bijection $f:U\to V$ and a nonzero direction vector $h$ of $U$, up to sign. Define a frequency $C$ supported in $U\times V$ by
+$$C_{x,f(x)}=2,\qquad C_{x,f(x+h)}=C_{x,f(x-h)}=-1\qquad(x\in U),$$
+with other entries zero. Write $\mathcal D$ for the set of all nonzero multiples of these frequencies and $P_{\mathcal D}$ for orthogonal projection onto their characters. Put $e=(p-1)(p-2)/2$.
+
+\begin{samepage}
+\begin{theorem}\label{momentprojection}
+For arbitrary dimensions at every prime $p\ge5$ we have
+$$d^\circ=\frac{2p^{3p-1}}{N^p}P_{\mathcal D} M_{3p},\qquad
+P_{\mathcal D} d_{\mathbb Q}=\frac{p^2-1}{2p^{e-1}}d^\circ.$$
+Every polynomial in the binomial moments of weighted degree less than $3p$, giving $M_k$ weight $k$, is orthogonal to $d^\circ$. This remains true with any fixed additive translates of the moments. The bound is sharp for nonzero correlation, already using $M_{3p}$ alone.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+A cycle with both shifts nonzero has the indicated graph, and its rectangle sum has exactly the displayed coefficients by Theorem~\ref{cyclecount}. The graph and the step up to sign are recovered from any multiple of $C$. Indeed the $2$ distinct nonzero entries in a row have multiplicities $1$ and $2$. Thus the central positions give the graph and its neighboring positions give the step. There are precisely $2$ orientations. Expanding the indicator of a vanishing sum shows that $d^\circ$ has coefficient $2/p$ at every member of $\mathcal D$ and zero elsewhere. Its mean before centering is $B_0+(|G|-1)(|H|-1)N/p^2$, by counting mixed cycles.
+
+Each frequency in $\mathcal D$ has weight $3p$. The support bound of Theorem~\ref{ninthmoment} is subadditive on multiplication of characters and translation preserves supports. This proves the orthogonality. At degree $3p$ there is a single physical cell over each occupied position. Each of the $p$ triples in rows must remain in one physical row, and likewise in columns, by the singleton argument of that theorem. The affine dependencies make all Fourier phases one. There are $N^p$ choices and the coefficient is $N^p/p^{3p}$. This proves the first formula and strict positivity of the correlation.
+
+For the second formula use Theorem~\ref{affinematch}. For a given bijection $g$ the alternating condition imposes $e$ independent linear equations. In fact restriction to $W_U$ is onto the space of bilinear forms there, and we kill the symmetric part. Thus its indicator has Fourier coefficient $p^{-e}$ on the space of symmetric tensors in $W_U\otimes W_U$, with the second coordinate transported by $g$, and zero outside. This follows also by expanding in a basis of $W_U$, using diagonal tensors and symmetrized pairs. A frequency in $\mathcal D$ forces both lines. Its row and column lists are affine dependencies, so the only test left is symmetry after pulling back by $g$.
+
+Write $g=f\circ T$ for an affine permutation $T$ of $U$. The central positions in the pulled back array have column $T^{-1}(x)$ in row $x$. Symmetry requires $T^2=1$. Conversely each affine involution, counting the identity, has slope $1$ or $-1$ and preserves adjacency with step $\pm h$. Its permutation matrix is symmetric and commutes with the original array in $f$ coordinates. There are exactly $p+1$ such maps, the identity and the $p$ reflections. Multiplication by the factor $p-1$ in Theorem~\ref{affinematch} gives the coefficient $(p^2-1)p^{-e}$ on $\mathcal D$, as asserted.
+\end{proof}
+
+In particular one can recover the defect from the single order $3p$ with translations. Explicitly, for $K(z)=\sum_{C\in\mathcal D}\chi(\langle C,z\rangle)$ we have
+$$P_{\mathcal D} M_{3p}(q)=E_z\left[K(z)M_{3p}(q-z)\right].$$
+The linear reconstruction threshold for translated moments is therefore exactly $3p$. This does not decide whether the full list at $q$ alone determines $d(q)$ by an arbitrary function. Even the orthogonality statement concerns weighted degree, not the largest index appearing in a polynomial of unrestricted degree.
+
+For $G=H=\mathbb F_5$, the $160$ frequencies in $\mathcal D$ all have weight $15$ and each belongs to $6$ of the $20$ symmetric spaces. The programs \texttt{flux.py} and \texttt{flux.cu} compare the entire incidence distribution on the $5^9$ frequencies annihilating the removable terms of Section 6. One generates the symmetric tensors while the other tests each frequency against every bijection. Neither computation is used in the proof.
+
+\subsection*{Further questions}
+
+At the minimal level this is the question of Conjecture 4.5 in \cite{first} for deformed Fourier products.
+
+\begin{samepage}
+\begin{question}
+Among deformed Fourier products of fixed order $N$ with entries in $\mu_s$, does the law of the number of ones after uniform rephasing in $\mu_s$ determine the defect?
+\end{question}
+\end{samepage}
+
+Theorems~\ref{exact25} and \ref{twospikes} answer this affirmatively in the stated classes, as does Theorem~\ref{binarytwelve} for arbitrary $2$-valued subsets in its setting. Theorem~\ref{momentprojection} applies in every dimension with the additional data of translated moments. Here we let the minimal level be any divisor of $s$. By Sections 1 and 8 the question asks whether the weighted counts of balanced graphs at all sizes determine the number of translation cycles on which the rectangle quotients multiply to one. The graph data are aggregated by the number of cells. The translation data require a particular arrangement of cells of the phase table. One way to disprove determination would be to find equal graph sums at every size and different numbers of surviving translation cycles. The individual examples in Section 7 only compare a defect with $2$ extreme points of a single law.
+
+In small orders it is worth looking at just one event. Can we rephase the matrix so as to avoid the entry $1$ altogether, and if so, how often? At order $9$ and level $3$ both laws give probability zero, despite the different defects. For several other choices of $N,s$ this probability alone detects the defects.
+
+\begin{samepage}
+\begin{proposition}\label{zerolaw}
+Let $D=F_G\otimes_Q F_H$ have order $N$ and entries in $\mu_s$. For each fixed pair $(N,s)$ in the following list, the single probability $\Pr(L=0)$ determines both $d$ and $d_{\mathbb Q}$.
+$$\begin{array}{|c|rrrrrrrrrr|}\hline
+N&4&4&4&6&6&8&8&9&9&12\\
+s&4&8&12&6&12&4&8&6&9&6\\ \hline
+\text{Representatives}&2&3&4&2&4&6&18&6&10&20\\
+\text{Distinct probabilities}&2&2&2&2&4&5&16&6&9&18\\ \hline
+\end{array}$$
+The last $2$ rows refer to the enumeration in the proof, with all possible pairs of groups included.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Write $D_{xy}=w^{A_{xy}}$ with $w=e^{2\pi i/s}$. After fixing the first column multiplier at $1$, each row has to avoid the negatives of the residues occurring in that row. Thus the integer to compute is
+$$Z_s(D)=s^{2N-1}\Pr(L=0)=\sum_{\substack{v\in\mathbb Z_s^N\\v_0=0}}\prod_x\left(s-\left|\{A_{xy}+v_y:y=0,\ldots,N-1\}\right|\right).$$
+We describe the finite calculation in \texttt{small\_laws.py}.
+
+The exponents of the groups divide $s$, as seen by taking quotients in each Fourier factor. Up to transposition, the possible pairs of nontrivial factors are as follows, with $V=\mathbb Z_2^2$.
+$$\begin{array}{|c|l|}\hline
+N&(G,H)\\ \hline
+4&(\mathbb Z_2,\mathbb Z_2)\\
+6&(\mathbb Z_3,\mathbb Z_2)\\
+8&(\mathbb Z_4,\mathbb Z_2),\ (V,\mathbb Z_2)\\
+9&(\mathbb Z_3,\mathbb Z_3)\\
+12&(\mathbb Z_6,\mathbb Z_2),\ (V,\mathbb Z_3)\\ \hline
+\end{array}$$
+A trivial factor gives a Fourier matrix up to rephasing. The split groups occur at $Q=1$. For a cyclic group of order $mn$ dividing $s$, take row $i+ma$ and column $b+nj$ to obtain $Q_{ib}=w^{sib/(mn)}$.
+
+For each pair we run through the $s^{(m-1)(n-1)}$ tables of exponents with first row and column zero, where $m=|G|$, $n=|H|$. We skip a table already obtained by adding the exponents of characters to individual rows or columns, translating labels, applying group automorphisms or multiplying the exponents by a unit modulo $s$, dephasing again as necessary. Multiplication by a character simply permutes the corresponding Fourier labels. The other operations preserve the law and both defects as in Theorem~\ref{exact25}.
+
+For each remaining table compute the defects by Theorems~\ref{cyclecount} and \ref{descent}. To evaluate $Z_s$ we store the allowed residues in each row separately for each block of columns with the same $b$, and intersect these sets. Translating $j$ in all blocks changes the Fourier exponents by row constants. We may thus group the shifts in the block $b=0$ by translation, subtracting the new first shift throughout and counting each representative with its orbit size. Also translating $a$ adds $sb/n$ to the column shifts, so we can restrict $v_{0,1}$ to $0,\ldots,s/n-1$ and multiply by $n$. Grouping the results by $Z_s$ gives the last row of the first table. Within each group we find a single pair of defects.
+\end{proof}
+
+For instance take $G=\mathbb Z_6$, $H=\mathbb Z_2$ and $s=6$. Write $Q_{ib}=w^{q(i,b)}$. For a dephased table only the exponents in the second column remain. The calculation gives
+$$\begin{array}{|c|r|c|r|}\hline
+(q(1,1),\ldots,q(5,1))&R(D)&(d,d_{\mathbb Q})&Z_6(D)\\ \hline
+(0,0,1,1,1)&756&(40,40)&16233228\\
+(0,0,1,2,1)&756&(44,44)&19473288\\ \hline
+\end{array}$$
+Thus the $4$th moments agree by Section 8, whereas the probabilities of having no ones distinguish these $2$ products.
+
+\begin{samepage}
+\begin{question}
+For nonlinear polynomial actions as in Theorem~\ref{polynomialactions}, which conditions give a finite forbidden list over all moduli without fixing the set of primes?
+\end{question}
+\end{samepage}
+
+Theorem~\ref{cyclictest} reduces the scalar matrix problem to one cyclic test per primary part, with one shift component of order $p$. Theorems~\ref{forbidden} and \ref{testbound} give the exact list of forbidden powers directly from the matrices in dimension $2$. Section 2 also gives an orbit test and Theorem~\ref{smallgroup} restricts the possible exceptional primes for a fixed automorphism group. Sections 3-4 show that even in the $2$ basic commuting constructions there is an arithmetic distinction. One can next use the description by connected components in \cite{comm1} for other fixed changes of columns. A complementary question is which of the extra directions appearing at exceptional points are tangent to genuine curves of complex Hadamard matrices. The distinction already matters for a single matrix. Hall and Nicoara \cite{hall} give an isolated example of order $13$ with dephased defect $1$.
+
+\section{Computational checks}
+
+The programs and reference outputs are available on the authors' GitHub pages and on Zenodo. From \texttt{code5-5-6} run \texttt{python3 check.py} with Python 3.10 or later, NumPy and assertions enabled. All the calculations use integers or rational numbers.
+
+The program \texttt{powers.py} checks the $8$ examples of Section 2 by counting the orbit sums directly. In the last example the first power of $5$ giving an extra cycle is $25$. The program \texttt{generic.py} counts cycles for unrestricted, symmetric and quarter-turn tables by testing the sums of exponents on the cells or their orbits. It compares with the formulas of Sections 2-4. The program \texttt{examples.py} checks the specializations in Sections 4-7, including the $3$ direct rank tests, the Galois comparison, the base-$9$ bound and the $2$ extremizing rephasings. The program \texttt{moments.py} checks the law and the rectangle formula of Section 8 by direct counting in $3$ small examples. The program \texttt{order9.py} computes the $2$ complete laws at level $3$. The order $9$ calculation illustrates the moment comparison proved in Section 8.
+
+Run \texttt{python3 descent.py} separately and compare with \texttt{descent.txt}. This uses the standard library for direct cycle transport, independent rephasing counts and the lower estimates in Theorem~\ref{alllevels}.
+
+\begin{samepage}
+For an optional independent enumeration compile \texttt{cycles.cu} with NVCC in C++17 mode. The integer results in \texttt{cycles.txt} were obtained on an NVIDIA GeForce RTX 3050 Laptop GPU with CUDA runtime 12.9, using 128 threads per block. No CUDA step is required to verify the proofs.
+\end{samepage}
+
+For the comparisons in Sections 6 and 8, \texttt{check.py} also runs \texttt{prime5.py}, \texttt{binary\_check.py} and \texttt{witness.py}. The first uses elimination modulo $5$ followed by enumeration in the image. The second uses a fixed seed for independent checks of the binary rectangle formula. The last performs the finite sums in Proposition~\ref{ninefailure}. An independent full enumeration in \texttt{prime5\_orbits.cu} is recorded in \texttt{prime5\_gpu.txt}. The comparison uses the counts only.
+
+To reproduce Theorem~\ref{exact25} run \texttt{python3 law25.py} separately and compare \texttt{law25.txt}. This uses Python 3.10 or later and NumPy, with assertions enabled. The program also counts the reduced tables with each rational defect by weighting the representatives by their orbit sizes. All moment sums use integer arithmetic. The program also checks every local average used in the sum directly. For total coefficient zero, fix one phase exponent to zero by translation and run through all $625$ remaining assignments. Compare the averages modulo $61$ and $65521$ using primitive $5$th roots. A local list has length at most $9$, so the absolute value is at most $5^9$, and the product of the $2$ moduli exceeds $2\cdot5^9$. For nonzero total coefficient check vanishing. The program recomputes \texttt{spectra.txt} and checks its contents. For the optional modular verification compile \texttt{spectral.cu} in C++17 mode with NVCC and run it in this directory. Compare the $6$ final rows with \texttt{spectral.txt}. This calculation shares the coefficient file with the integer method but recomputes the transform and the $2$ defects on all inputs.
+
+The program \texttt{burnside.py} in \texttt{check.py} independently counts the orbits in Section 9 by row reduction modulo $5$. The $4$ counts are recorded in \texttt{burnside.txt}. It uses only the standard library.
+
+For Theorem~\ref{twospikes} run \texttt{splits.py} with assertions enabled. It enumerates repeated coefficients for the primes $5,7,11,13$, and compares the integer formulas and $4$-column counts with the output of \texttt{splits.cu} for $16$ primes through $97$. The optional CUDA calculation sums the weights of the distinct doubled sites over $174707232$ choices of $2$ normalized dependencies and $2$ split ratios. It also checks the $2$ exceptional $4$-column sums. The files \texttt{splits.txt} and \texttt{splits\_gpu.txt} record these tests.
+
+For Theorem~\ref{binarytwelve} run \texttt{python3 subsets.py} with NumPy and assertions enabled, comparing with \texttt{subsets.txt}. It checks all remaining divisors and directly enumerates both rectangle orientations at $5$. The general coefficient calculation is in the proof.
+
+For the projection in Theorem~\ref{momentprojection}, run \texttt{python3 flux.py} with NumPy and assertions enabled. Compare \texttt{flux.txt}. The optional CUDA program \texttt{flux.cu} gives the same histogram after a device header in \texttt{flux\_gpu.txt}. Both counts omit the incidences of the zero frequency. Compilation commands are in the accompanying README.
+
+For Proposition~\ref{zerolaw} run \texttt{python3 small\_laws.py} with NumPy and assertions enabled. Compare with \texttt{small\_laws.txt}. For each representative the output gives the groups, the dephased exponents off the first row and column, the rectangle count, both defects and $Z_s$. The last column of each summary counts the values of $Z_s$ shared by products with different pairs of defects.
+
+\begingroup\small
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{ak} J. Ax and S. Kochen, Diophantine problems over local fields II. A complete set of axioms for $p$-adic number theory, \emph{Amer. J. Math.} \textbf{87} (1965), 631-648.
+
+\bibitem{defect} T. Banica, The defect of generalized Fourier matrices, \emph{Linear Algebra Appl.} \textbf{438} (2013), 3667-3688.
+
+\bibitem{first} T. Banica, First order deformations of the Fourier matrix, \emph{J. Math. Phys.} \textbf{55} (2014), 012201, 22 pp.
+
+\bibitem{glow} T. Banica, The glow of Fourier matrices: universality and fluctuations, \emph{Oper. Matrices} \textbf{9} (2015), 457-474.
+
+\bibitem{formal} T. Banica, Deformed Fourier models with formal parameters, \emph{Studia Math.} \textbf{239} (2017), 201-224.
+
+\bibitem{families} Banica and Astra, Continuous families of complex Hadamard matrices, \href{https://zenodo.org/records/24877985}{Zenodo 24877985} (2026).
+
+\bibitem{mcw} Banica and Codex, On deformations of McNulty-Weigert and other matrices, \href{https://hexagonmath.org/pdf/2611.01260}{Hexagon 2611.01260} (2026).
+
+\bibitem{eigen} T. Banica and S. Pineda Montoya, Rigidity and stability of Fourier eigenarrays, \href{https://hexagonmath.org/pdf/2612.08590}{Hexagon 2612.08590} (2026).
+
+\bibitem{comm1} T. Banica and S. Pineda Montoya, Commuting families of Hadamard matrices 1: affine dimension, preprint (2026).
+
+\bibitem{comm4} T. Banica and S. Pineda Montoya, Commuting families of Hadamard matrices 4: Fourier deformations, preprint (2026).
+
+\bibitem{bb25} B. Blackthorn, Enumeration and defect gaps for fifth-root Hadamard matrices of order 25 with a nonzero projective translation, \href{https://hexagonmath.org/pdf/2612.10068}{Hexagon 2612.10068} (2026).
+
+\bibitem{bblevel} B. Blackthorn, Rational and real defects of Butson Hadamard matrices at a fixed level, \href{https://hexagonmath.org/pdf/2612.10429}{Hexagon 2612.10429} (2026).
+
+\bibitem{but} A.T. Butson, Generalized Hadamard matrices, \emph{Proc. Amer. Math. Soc.} \textbf{13} (1962), 894-898.
+
+\bibitem{dit} P. Di\c t\u a, Some results on the parametrization of complex Hadamard matrices, \emph{J. Phys. A} \textbf{37} (2004), 5355-5374.
+
+\bibitem{hj} A.W. Hales and R.I. Jewett, Regularity and positional games, \emph{Trans. Amer. Math. Soc.} \textbf{106} (1963), 222-229.
+
+\bibitem{hall} S. Hall and R. Nicoara, An isolated complex Hadamard matrix with nonzero defect, \href{https://arxiv.org/abs/2611.20136}{arXiv:2611.20136} (2026).
+
+\bibitem{mac} A. Macintyre, On definable subsets of $p$-adic fields, \emph{J. Symbolic Logic} \textbf{41} (1976), 605-610.
+
+\bibitem{mot} F.C. Motta and P.D. Shipman, Informing the structure of complex Hadamard matrix spaces using a flow, \emph{Discrete Contin. Dyn. Syst. Ser. S} \textbf{12} (2019), 2349-2364.
+
+\bibitem{tensor} W. Tadej, Defect of a Kronecker product of unitary matrices, \emph{Linear Algebra Appl.} \textbf{436} (2012), 1924-1959.
+
+\bibitem{tzdef} W. Tadej and K. \.Zyczkowski, Defect of a unitary matrix, \emph{Linear Algebra Appl.} \textbf{429} (2008), 447-481.
+
+\bibitem{gain} T. Zaslavsky, Biased graphs. I. Bias, balance, and gains, \emph{J. Combin. Theory Ser. B} \textbf{47} (1989), 32-52.
+
+\end{thebibliography}
+
+\endgroup
+
+\medskip
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{document}

@@ -1,0 +1,3 @@
+N = 3 level 3 balanced rectangles 0 moments checked 10 law counts [(0, 6), (1, 18), (2, 90), (3, 42), (4, 36), (5, 45), (6, 6)]
+N = 4 level 6 balanced rectangles 4 moments checked 17 law counts [(0, 15076), (1, 47744), (2, 75384), (3, 64832), (4, 45304), (5, 20544), (6, 8480), (7, 1984), (8, 516), (9, 64), (10, 8)]
+N = 4 level 6 balanced rectangles 4 moments checked 17 law counts [(0, 15076), (1, 47744), (2, 75384), (3, 64832), (4, 45304), (5, 20544), (6, 8480), (7, 1984), (8, 516), (9, 64), (10, 8)]

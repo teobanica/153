@@ -1,0 +1,2 @@
+Triple pairs 24 mixed by r [(4, 0), (8, 0), (8, 0), (4, 0)]
+Triple pairs 24 mixed by r [(8, 1), (8, 1), (8, 1), (8, 1)]

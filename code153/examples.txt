@@ -1,0 +1,19 @@
+Order 6 axis + mixed = 13 2 total 15
+  direct upper bounds for d and d_Q: (15, 13)
+Order 9, diagonal i axis + mixed = 21 2 total 23
+  direct upper bounds for d and d_Q: (23, 21)
+Order 9, circle exponent 0/12 axis + mixed = 21 12 total 33
+Order 9, circle exponent 6/12 axis + mixed = 21 4 total 25
+Order 9, circle exponent 3/12 axis + mixed = 21 0 total 21
+Order 9, circle exponent 4/12 axis + mixed = 21 0 total 21
+Prime 5 axis + mixed = 65 80 total 145
+  direct upper bounds for d and d_Q: (145, 65)
+Prime 7 axis + mixed = 133 252 total 385
+Prime 11 axis + mixed = 341 1100 total 1441
+Prime 13 axis + mixed = 481 1872 total 2353
+Order 72 axis + mixed = 516 672 total 1188
+Order 81 axis + mixed = 513 0 total 513
+Endpoint 1701
+Endpoint 2673
+Table symmetries verified.
+All checks passed.

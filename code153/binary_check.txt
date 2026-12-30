@@ -1,0 +1,4 @@
+2 4 8 trials pass
+4 4 8 trials pass
+4 8 8 trials pass
+8 4 8 trials pass

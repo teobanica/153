@@ -1,0 +1,4 @@
+affine group order 400 fixed point sum 2214400 orbits 5536
+with transpose group order 800 fixed point sum 2542400 orbits 3178
+with Galois group order 1600 fixed point sum 2265600 orbits 1416
+with both group order 3200 fixed point sum 2611200 orbits 816

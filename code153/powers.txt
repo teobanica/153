@@ -1,0 +1,8 @@
+swap []
+minus I [4]
+reflection [8]
+quarter-turn [4, 5]
+signed permutations [4, 5]
+third-turn [9]
+sixth-turn [4, 7, 9, 13]
+conjugate quarter-turn [4, 25]

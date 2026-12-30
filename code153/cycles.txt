@@ -1,0 +1,6 @@
+backend=cuda fallback=false device=NVIDIA GeForce RTX 3050 6GB Laptop GPU runtime=12090 threads=128
+order 72 defect 1188
+order 81 defect 513
+order 81 row extrema 1701 2673
+order 625 defect 26625
+PASS

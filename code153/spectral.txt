@@ -1,0 +1,13 @@
+Native GPU replay, 28 December 2026
+nvcc -O3 -std=c++17 -arch=sm_86 spectral.cu -o spectral.exe
+spectral.cu  08538877a544bbd9665f015415c4d3c4d5cbaae94f5af28f3635d4608ce06ebb
+spectra.txt  8c69dfed48196e5b10cd3a51eab1dee664a4e2e6b5ae5b9e11d66b1ff3693147
+spectra=52 frequencies=83240
+device=NVIDIA GeForce RTX 3050 6GB Laptop GPU runtime=12090 driver=13000 backend=cuda fallback=false tuples=1953125 blocksize=128 kernels=10 ms=7.152
+9 34 28 5
+12 485 117 1
+13 764 15 0
+14 784 11 0
+15 813 0 0
+16 816 0 0
+Build and run process time 19.98 s. Exit status 0.
